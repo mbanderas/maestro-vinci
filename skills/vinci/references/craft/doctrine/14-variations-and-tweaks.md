@@ -91,7 +91,7 @@ The label tells the reviewer what the option is *trying* to be, which helps them
 
 ### Use the same content across variations
 
-So differences read as design, not content. If option A says "Welcome back, Maya" and option B says "Hello there," the difference is partly copy — which probably wasn't the axis you wanted to explore.
+So differences read as design, not content. If option A says "Welcome back, Nadia" and option B says "Hello there," the difference is partly copy — which probably wasn't the axis you wanted to explore.
 
 ---
 

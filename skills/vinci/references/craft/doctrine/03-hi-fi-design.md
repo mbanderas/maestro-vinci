@@ -57,6 +57,8 @@ A piece where every section looks the same is boring. A piece where every sectio
 
 The rule of thumb: variety should *mean* something. Different = different. Same = same. Random variety reads as inconsistency.
 
+The moves above suit pages, decks, and editorial work. A dashboard or workspace often gets its rhythm from alignment, grouping, and consistent repetition instead. To plan the whole sequence, see [Compose the experience](../../design-operations.md#compose-the-experience).
+
 ---
 
 ## Hierarchy is the job
@@ -79,7 +81,7 @@ If you squint at the design and can't tell what's most important, the hierarchy 
 
 Generic copy and generic numbers betray a half-finished design. Specifics make it feel real:
 
-- Not "Welcome back, User" — "Welcome back, Maya"
+- Not "Welcome back, User" — "Welcome back, Nadia"
 - Not "$1,234" everywhere — "$2,840" on one card, "$192" on another
 - Not "Lorem ipsum dolor sit amet…" — actual copy that says what the section is for
 - Not three featureless avatars — three faces with names that read like real names

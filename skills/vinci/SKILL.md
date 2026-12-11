@@ -27,10 +27,11 @@ Do not turn a design request into production integration, deployment, backend wo
    - `brief-extraction`: produce a complete brief when missing audience, purpose, voice, or constraints would materially change the result.
 3. Classify change scope separately: `targeted-edit`, `extension`, `new-artifact`, `redesign`, or `critique-only`. Keep targeted work targeted.
 4. Infer the target medium and stack from the request and repository. Retain the incumbent framework and component system.
-5. Read `references/persona.md`. For authoring or critique, also read `references/design-doctrine.md`.
-6. Load only task-relevant craft chapters. Use `references/craft/doctrine/README.md` as the index. Always include chapters 01, 03, and 18 for a new artifact or redesign.
-7. For an extension, new artifact, redesign, or critique, read `references/design-operations.md`. For rendered interfaces, read `references/interface-evaluation.md` before the final pass.
-8. For a high-craft public website or a flagship web experience, read [Flagship websites](references/flagship-websites.md) before choosing direction or scoring a critique. For layered illustrated scenery, art tied to page geometry, or an illustrated theme transition, read [Living illustrated scenery](references/craft/doctrine/20-living-illustrated-scenery.md). Load that chapter for the technique even on a targeted edit.
+5. Automatically detect available visual and art-generation capabilities before setting direction: inspect active runtime tools, MCP servers (such as Higgsfield, Replicate, fal, or native image/video tools), image-generation subagents, user-authorized browser sessions for signed-in web art studios (without touching credentials or purchasing credits), and existing project art libraries. When art generation is available, plan a visual-first build combining bespoke art with real-code charts, infographics, diagrams, and purposeful motion rather than defaulting to pure-code shells.
+6. Read `references/persona.md`. For authoring or critique, also read `references/design-doctrine.md`.
+7. Load only task-relevant craft chapters. Use `references/craft/doctrine/README.md` as the index. Always include chapters 01, 03, and 18 for a new artifact or redesign.
+8. For an extension, new artifact, redesign, or critique, read `references/design-operations.md`. For rendered interfaces, read `references/interface-evaluation.md` before the final pass.
+9. For a high-craft public website or a flagship web experience, read [Flagship websites](references/flagship-websites.md) before choosing direction or scoring a critique. For layered illustrated scenery, art tied to page geometry, or an illustrated theme transition, read [Living illustrated scenery](references/craft/doctrine/20-living-illustrated-scenery.md). Load that chapter for the technique even on a targeted edit.
 
 ## Build the evidence stack
 
@@ -48,8 +49,8 @@ Use the external catalog only when target-project evidence is insufficient:
 2. Read `references/catalog/annotations.md` before treating any entry as an anchor.
 3. Select at most two catalog sources in one phase and three in one task.
 4. Use at most one developer-tool or design-system source unless the target belongs to that category.
-5. Use `references/catalog/patterns.md` for transferable relationships, not as a style recipe.
-6. Treat catalog entries as metadata observations. They are not pixel evidence, accessibility proof, performance proof, or permission to reproduce identity.
+5. Use `references/catalog/patterns.md` for transferable relationships and `references/catalog/motion-patterns.md` for verified motion choreography mechanisms, not as a style recipe.
+6. Treat catalog entries as metadata and motion observations. They are not pixel evidence, accessibility proof, performance proof, or permission to reproduce identity.
 
 Never blend recognizable source identities. Never copy source marks, wording, proprietary imagery, product screens, code, or a distinctive combination of another brand's decisions.
 
@@ -61,20 +62,21 @@ Write an internal direction statement that names:
 - three observable characteristics;
 - type, color, density, edges, motion, and imagery behavior;
 - what the design deliberately excludes;
-- one bold decision traceable to the brief.
+- one bold decision traceable to the brief;
+- for each major surface, what the user notices first, understands second, and acts on next.
 
-Block the artifact as ranked content before styling. Define or adopt named scales. Every conspicuous visual choice must serve content, task, state, interaction, or brand.
+Block the artifact as ranked content before styling. Define or adopt named scales. Every conspicuous visual choice must serve content, task, state, interaction, or brand. For an extension, new artifact, redesign, or critique, follow [Compose the experience](references/design-operations.md#compose-the-experience).
 
 ## Build coarse to fine
 
-1. Use semantic structure and source-backed content.
+1. Use semantic structure and concise, source-backed content (show, do not tell; cut copy where a graphic, chart, infographic, or diagram says it faster).
 2. Establish layout, grouping, alignment, and density.
 3. Set typography and wrapping.
 4. Apply role-based color and surfaces.
-5. Design component and collection states.
+5. Design component and collection states, including data visualizations in real code (never raster-generated charts or UI text).
 6. Recompose for required widths and modes.
-7. Add purposeful motion with reduced-motion behavior.
-8. Add raster imagery only when it materially serves the brief.
+7. Add purposeful motion (snappy interruptible controls, one-shot data-visual arrival choreography, theme-art cross-fades) with reduced-motion behavior.
+8. Generate or integrate bespoke art when an art generator or project art library is available and strengthens the brief (scenes, heroes, editorial bands, day/night pairs, characters); if no generator is detected, still lead visually with code-driven charts, diagrams, icons, and photography, and deliver clean art slots with aspect-ratio specs and prompts.
 
 Stress zero, one, and many items; long labels; unbroken tokens; missing media; loading; error; empty; disabled; success; localization expansion; keyboard-only use; reduced motion; narrow phone; and 200 percent zoom. Do not invent claims, metrics, testimonials, certifications, customers, or capabilities.
 
@@ -85,8 +87,8 @@ Before declaring authored visual output complete:
 1. Check contrast, semantics, focus order, keyboard path, touch targets, reduced motion, responsive behavior, and 200 percent zoom as appropriate to the medium.
 2. Run anti-template review with two independent judgments when the runtime permits it. A split verdict is unresolved. If independent judgment is unavailable, record `not-run`.
 3. Apply the content-shaped composition and single-word terminal-runt gates in `references/design-operations.md`.
-4. For rendered output, follow `references/visual-validation.md`: render, capture, inspect actual pixels, repair, then re-render. Source inspection is not visual validation.
-5. For a rendered interactive interface, score `references/interface-evaluation.md`. Require zero automatic rejections. A score cannot override a hard gate.
+4. For rendered output, follow `references/visual-validation.md`: render, capture, inspect actual pixels, repair, then re-render. Source inspection is not visual validation. When Node 22+ and a local Chromium/Chrome/Edge browser are available, run the bundled zero-dependency, layout-agnostic checks (`scripts/copy-lint.mjs` and `scripts/page-check.mjs`) before subjective review.
+5. For a rendered interactive interface, score `references/interface-evaluation.md`. Require zero automatic rejections. A score cannot override a hard gate. When evaluating doctrine or catalog changes across multiple briefs, run `references/benchmarks.md`.
 6. For generated or edited raster output, inspect the actual image and record tool, prompt summary, inputs, output path, findings, and concept-versus-production status.
 7. Report an unavailable gate as `not-run` with the exact reason. Missing evidence is never a pass.
 
@@ -95,7 +97,7 @@ Before declaring authored visual output complete:
 Return or write:
 
 - the requested artifact, specification, or critique;
-- concise notes covering target stack, direction, project evidence, external anchors if used, deliberate exclusions, distinctive choice, accessibility evidence, visual-validation evidence, and residuals;
+- concise notes covering target stack, direction, project evidence, detected art/image-generation capability (or clean fallback), external anchors if used, deliberate exclusions, distinctive choice, accessibility evidence, visual-validation evidence (rendered screenshots where available), and residuals;
 - the exact boundary of work not performed.
 
 For critique, write each finding as `Observed`, `Consequence`, and `Repair`. Separate defects from preferences and list verified passes. For consultation, answer directly. For a materially underspecified authoring request, return a complete brief instead of guessing.

@@ -6,7 +6,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const VERSION = "1.4.1";
+const VERSION = "1.5.0";
 const PLUGIN_NAME = "maestro-vinci";
 const SKILL_NAME = "vinci";
 
@@ -41,8 +41,10 @@ const REQUIRED_SKILL_FILES = [
   "agents/openai.yaml",
   "assets/icon.png",
   "assets/maestro-vinci-banner.png",
+  "references/benchmarks.md",
   "references/catalog/annotations.md",
   "references/catalog/fingerprint.json",
+  "references/catalog/motion-patterns.md",
   "references/catalog/patterns.md",
   "references/design-doctrine.md",
   "references/design-operations.md",
@@ -50,6 +52,8 @@ const REQUIRED_SKILL_FILES = [
   "references/interface-evaluation.md",
   "references/persona.md",
   "references/visual-validation.md",
+  "scripts/copy-lint.mjs",
+  "scripts/page-check.mjs",
   ...CRAFT_FILES,
 ].sort();
 
@@ -182,7 +186,7 @@ export async function validateRoot(root = DEFAULT_ROOT) {
   check(claude.name === PLUGIN_NAME, `Claude plugin name must be ${PLUGIN_NAME}`);
   check(claude.version === VERSION, `Claude plugin version must be ${VERSION}`);
   check(exportManifest.version === VERSION, `export manifest version must be ${VERSION}`);
-  check(exportManifest.release_provenance_id === "maestro-vinci-1.4.1-2026-11-26", "export manifest provenance ID is wrong");
+  check(exportManifest.release_provenance_id === "maestro-vinci-1.5.0-2026-12-11", "export manifest provenance ID is wrong");
   check(!("source_repository" in exportManifest), "export manifest must not disclose a private source repository");
   check(!("source_commit" in exportManifest), "export manifest must not disclose a private source commit");
   check(exportManifest.policy?.private_source_commit_identifier_disclosed === false, "export manifest must keep private source commit identifiers undisclosed");
@@ -260,7 +264,7 @@ export async function validateRoot(root = DEFAULT_ROOT) {
   }
 
   check(catalog.provenance?.raw_captures_included === false, "catalog must declare that raw captures are excluded");
-  check(catalog.provenance?.release_provenance_id === "reference-catalog-2026-08-12", "catalog provenance ID is wrong");
+  check(catalog.provenance?.release_provenance_id === "reference-catalog-2026-12-11", "catalog provenance ID is wrong");
   check(!("source_repository" in (catalog.provenance ?? {})), "catalog must not disclose a private source repository");
   check(!("source_commit" in (catalog.provenance ?? {})), "catalog must not disclose a private source commit");
   check(catalog.retrieval_policy?.max_sources_per_task === 3, "catalog task retrieval cap must remain 3");

@@ -94,10 +94,10 @@ Patterns:
 The default. Use `type="text"` for free-form text.
 
 ```html
-<input type="text" autocomplete="name" placeholder="e.g. Maya Anders" />
+<input type="text" autocomplete="name" placeholder="e.g. Nadia Benali" />
 ```
 
-Specify `autocomplete` so password managers and browsers can help.
+Specify `autocomplete` so password managers and browsers can help. Never block paste (`onPaste` with `preventDefault`) on email, password, verification code, or payment fields. Set `spellcheck="false"`, `autocapitalize="none"`, and `autocorrect="off"` on emails, usernames, and codes, and set `enterkeyhint` (`search`, `send`, `next`, `done`) so mobile keyboards label the return key accurately.
 
 ### Email
 
@@ -158,7 +158,7 @@ Use native `<select>` for short lists (under ~15 items). Build a custom combobox
 - You need rich rendering (icons, secondary text, grouping)
 - You need multi-select
 
-Native selects are accessible and familiar. Custom selects are almost never as good — and far more work.
+Native selects are accessible and familiar. Custom selects are almost never as good — and far more work. In dark themes, set explicit `background-color` and `color` on `<select>` and `<option>` so Windows dark mode does not render unreadable white-on-white dropdown menus.
 
 ### Checkbox
 
@@ -275,6 +275,7 @@ Forms are the highest-stakes accessibility surface. Get these right:
 - **Errors are announced** to screen readers (`aria-invalid`, `aria-describedby` pointing to the error message)
 - **Focus is visible** — never remove the focus ring without replacing it
 - **Tab order** is logical
+- **Focus first error on submit** so keyboard and mobile users land directly on the field that needs fixing, and **preserve user input on failed saves** so a network or validation error never wipes a draft.
 - **Submit can be triggered by Enter** in single-line inputs
 - **The form is operable** without a mouse
 
@@ -300,11 +301,9 @@ Forms are the highest-stakes accessibility surface. Get these right:
 - [ ] Required fields marked
 - [ ] Inputs at least 44px tall on mobile
 - [ ] Font-size at least 16px on mobile (prevents iOS zoom)
-- [ ] Autocomplete attributes set
-- [ ] Correct input types (`email`, `tel`, etc.)
-- [ ] inputmode set for numeric / email / tel inputs
+- [ ] `autocomplete`, `inputmode`, `enterkeyhint`, and `spellcheck="false"` (on codes/emails/usernames) set; paste is never blocked
 - [ ] Validation timing makes sense (on blur or submit, not on every keystroke)
-- [ ] Error messages are specific and actionable
+- [ ] Error messages are specific and actionable; first invalid field receives focus on submit; failed saves preserve drafts
 - [ ] Submit button has loading, disabled, and success states
 - [ ] Form survives refresh (or warns before navigation away with unsaved changes)
 - [ ] Tab order is correct

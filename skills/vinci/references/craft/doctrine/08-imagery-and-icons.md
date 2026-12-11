@@ -4,6 +4,36 @@ Imagery — photography, illustration, and icons — carries enormous weight in 
 
 ---
 
+## Art-generation capability detection and workflow
+
+Do not default to pure-code boxes, empty gradients, or hand-drawn SVG blobs when the workspace can generate real art. Check available visual capabilities before designing:
+
+1. **Detect generators automatically:** Inspect active tools and MCP servers (such as Higgsfield, Replicate, fal, OpenAI image, Gemini/Imagen, or an `image-generator` subagent), existing repository art libraries or style anchors, and (when an API connector is absent or out of credits) user-authorized signed-in web art studios reachable via browser tooling (never touch passwords or buy credits).
+2. **Divide art from data cleanly:** Use image models for **scenes, heroes, editorial bands, atmosphere, photoreal people/places, and brand characters**. Never ask an image model to render charts, tables, UI controls, or interface text; generate clean scenes and layer real code-driven UI, data visuals, and typography beside or over them.
+3. **Art frames the page; data fills working cards:** Place painted/editorial scenes in heroes and section bands fading seamlessly into the page background, with no copy cluttering the focal subject. Keep working data cards crisp and unobstructed.
+4. **Measure and protect framing before generating:** Measure the container's real aspect ratio across viewports (`1024px` to `2400px`) before prompting, and verify overlapping cards or headlines never cover faces or focal landmarks at any width.
+5. **Day and night pairs with cross-fade:** When both themes use illustrated scenes, generate the night scene using the day scene as composition reference so only lighting changes, then cross-fade (`400-900ms`) on theme switch rather than hard-swapping. Keep cutouts clean-alpha (never place dark-baked art on a light background) and grade light-mode variants naturally without harsh contrast spikes.
+6. **Guard prompts and inspect every plate at full size:** Exclude AI-art clichés explicitly (`no glowing orbs, no neon ribbons, no purple/pink glow, no CGI plastic skin, no floating sparkle/shimmer dots in video`). Inspect every output before shipping and optimize to slot-sized WebP/AVIF without visible quality loss.
+7. **Brand characters and mascots:** When a brand uses a character, anchor every generation to one canonical on-model happy reference, dress or stage the character for different roles and varied scenes (never paste the exact same picture everywhere), match pose to honest state (positive, hopeful, concerned, neutral), mark decorative character art `alt=""` and `aria-hidden="true"` with real state words beside it, and never caption the art style itself.
+8. **Graceful fallback when no generator exists:** Still lead visually using real-code charts, infographics, diagrams, icons, and licensed/project photography; ship clean production-ready art slots with measured aspect ratios and ready-to-run prompts, and note the capability gap in handoff.
+
+---
+
+## Data visuals, charts, and infographics (in real code)
+
+Every data-bearing screen should lead with a graphic built from its own numbers so prose supports the visual rather than replacing it. Build these as real, accessible SVG/DOM/Canvas components, never as generated raster images:
+
+- **Waffle / unit-mark grids:** One mark per unit for part-of-whole counts (for example, `50 of 72`), readable at a glance.
+- **Open radial / 270-degree score dials:** Large focal figure with quiet unit label; render and verify every numeric state (floor/minimum label, mid-score, `100`, capped) so internal labels never collide with the numeral.
+- **Multi-axis radars and goal bars:** Balanced capability profiles paired with clear labels.
+- **Hairline telemetry ledgers:** Compact `1px`-divided cells with mono labels and prominent figures (a sharper, cleaner replacement for colored-stripe KPI boxes).
+- **Stage/funnel tracks, compact sparklines, and ranked bars on equal tracks:** Print exact values beside bars so tiny shares (like `1 of 204`) never read as empty or broken.
+- **Binary check/cross semantics:** Show check or cross icons only for definitive pass/fail; keep partial, unclear, or unmeasured items visually neutral.
+- **KPI tile discipline:** Limit a tile to three items (name, figure, change); move source, period, and method behind a quiet info disclosure (`i`), keep serif styling on the figure only (units in plain UI type), and prevent dates and percentages from wrapping onto two lines.
+- **Measurement honesty:** Draw unmeasured or `Pending` values as a gap, open mark, or hatch — never as a solid bar or a `0`. Connect trend lines only across like-for-like periods, and print values and series names in text so color never carries meaning alone.
+
+---
+
 ## Imagery hierarchy
 
 In rough order of how convincing they read:
@@ -38,7 +68,9 @@ When real photography is available:
 
 - **Consistent color treatment.** All photos in a design should feel like they belong to the same set. A subtle filter, consistent warmth, similar saturation.
 - **Compression.** WebP or AVIF where possible. JPG quality 80-85 is usually invisible at typical sizes; below that, artifacts show.
-- **Sizing.** Serve appropriate sizes for the slot. A 200px avatar shouldn't be a 4000px JPG.
+- **Sizing.** Serve appropriate sizes for the slot. A 200px avatar shouldn't be a 4000px JPG, and never upscale a raster image past its natural pixel dimensions.
+- **Prevent layout shift and prioritize LCP.** Set explicit `width` and `height` (or `aspect-ratio`) on `<img>`, use `fetchpriority="high"` on critical above-the-fold hero images, lazy-load below-the-fold images, and add `<link rel="preconnect">` for external font or asset CDNs.
+- **Video over animated GIF.** For short motion loops, prefer compressed `<video autoplay muted loop playsinline>` with a static still fallback and a `prefers-reduced-motion` path over heavy animated GIFs.
 - **`object-fit: cover`** for slots with fixed dimensions.
 
 ### When stock is the only option
@@ -151,6 +183,7 @@ Icons should be **optically aligned** with the type they sit next to, not mathem
 - **Pair with labels** in primary nav — icon alone fails too many users
 - **Tooltip** any icon-only button
 - **Maintain semantic color** — danger icons in danger color, etc.
+- **SVG transforms:** animate or rotate parts inside an SVG on a `<g>` wrapper with `transform-box: fill-box; transform-origin: center` so transforms stay anchored predictably across browsers.
 
 ### Custom icons
 

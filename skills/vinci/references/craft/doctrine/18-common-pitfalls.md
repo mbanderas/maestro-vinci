@@ -21,11 +21,23 @@ If a critique of your design lands and you can't pinpoint why, scan this chapter
 - Gradients that conflict with overlaid content
 - **Fix:** solid color + stronger type. Reserve gradients for brand moments where they earn their place.
 
-### Rounded cards with left-border accent stripes
+### Rounded cards with left-border accent stripes and tinted-panel dashboards
 
-- The 2020 SaaS landing page tell
-- "Important callout" boxes with a 4px colored left border
-- **Fix:** hierarchy through size and type, not via decorative borders
+- The 2020 SaaS landing page tell: "important callout" boxes with a 4px colored left border or colored-stripe KPI boxes
+- Tinted blue panels everywhere or grey cards sitting on grey grounds
+- Glossy 3D AI renders (glass orbs, neon ribbons, purple-pink glow) or dark-baked cutouts dropped onto light pages
+- **Fix:** keep card surfaces near-neutral and put color on 1px hairlines, outlines, icons, data marks, and the primary button; use clean-alpha art and hierarchy through size, spacing, and real data visuals.
+
+### Walls of text where a graphic belongs
+
+- Dense multi-hundred-word dashboard screens or thousands-of-words score pages with no charts, infographics, diagrams, or framing art
+- **Fix:** lead every screen with a graphic built from its own data (waffle, dial, radar, hairline telemetry ledger, diagram, or framing scene) and trim prose until the page breathes.
+
+### Raster-generated charts or misleading unmeasured data
+
+- Letting an image model draw charts, tables, or UI text
+- Rendering unmeasured/pending periods as a solid `0`, or leaving stale "Example" badges on real live data
+- **Fix:** build every chart and UI layer in real code; render unmeasured periods as gaps, open marks, or hatches; show labelled examples only on inactive features.
 
 ### Emoji as iconography
 
@@ -69,6 +81,17 @@ If a critique of your design lands and you can't pinpoint why, scan this chapter
 - Mock dashboards with mock data labeled "12,486 users"
 - A made-up testimonial from "Sarah, Designer at Acme Co"
 - **Fix:** real screenshots, real data, real quotes. Or admit it's a placeholder.
+
+### Second-generation "anti-slop" visual defaults
+
+Models told to avoid 1st-generation SaaS clichés now cluster around a second predictable look regardless of brief:
+
+- Warm cream background (near `#F4F1EA`) + high-contrast serif display + terracotta accent (near `#D97757`)
+- Near-black background with a single acid-green or vermilion accent
+- Hairline broadsheet columns with zero border-radius on subjects that have no editorial tie to newspapers
+- Template chrome applied everywhere: tracked-out ALL-CAPS eyebrows above every heading, accenting one italic or colored word in every headline, middle-dot meta strings (`A · B · C`), `WORD — fragment` labels, monospace for tiny decorative labels, `→` appended to every link/button, and `01 / 02 / 03` numbering on non-sequential content
+- **One-object fatigue:** repeating the same hero product render or device frame across every section
+- **Fix:** follow the brief when it genuinely calls for one of these devices, never as a reflex. Let numbered markers encode real sequences only, and alternate visual proof types across sections.
 
 ---
 
@@ -122,6 +145,31 @@ If a critique of your design lands and you can't pinpoint why, scan this chapter
 - "FREE TRIAL" CTAs
 - Reads as shouting; loses impact through overuse
 - **Fix:** small all-caps with letter-spacing for labels; sentence case for everything else.
+
+### Internal leakage, timid qualifiers, and duplicate claims
+
+- Timid qualifiers ("we checked," "measured") that add word salad without proof
+- Internal state keys (`State: Unavailable`, `decisions: 0`), model names, bot names, or self-describing design labels ("illustrated card") exposed to end users
+- Repeating the exact same claim across a tag and the heading right below it
+- **Fix:** state plain, confident facts once; keep internal mechanics out of customer copy; define jargon inline.
+
+### Buried navigation and inconsistent controls
+
+- Hiding core application views inside a generic "More" menu, shipping one-item dropdowns, or leaving stray horizontal scrollbars on tab bars
+- Controls that do not read as buttons (inconsistent borders, fills, and hover/press feedback) or raw unstyled browser form/disclosure controls
+- Whole-page flashes when clicking tabs or auto-opening modals on page load
+- **Fix:** expose top-level navigation cleanly, enforce one consistent clickable-button grammar, wrap tab bars cleanly, style disclosures with icons and chevrons, and cross-fade sibling views smoothly (~120ms).
+
+### Second-generation LLM copy & over-correction tells
+
+These read like "good writing" at a glance, which is why they slip past review:
+
+- **The smug "calm/wry" house voice and virtue words:** calling the product *honest, calm, quiet, thoughtful, intentional, carefully, steady, genuinely* instead of stating a concrete fact.
+- **Over-correction reflexes:** banning em dashes breeds comma splices; banning *"not X, but Y"* surfaces as *"rather than / instead of / without the"*; demanding specificity breeds **invented decorative specifics** (*"6:12 a.m. from Room 9"*, *"Batch No. 047"*); avoiding threes turns everything into pairs; *"end strong"* puts a dry quip at the end of every paragraph.
+- **Structural copy tics:** two-fragment headings (*"Twelve rooms. Three ways to stay."*), negation runs (*"No forms, no back-and-forth."*), origin-story templates (*"In [year], [two names] found..."*), meta/process talk (*"This section shows..."*), and stale copyright years.
+- **Default-cast names:** `Maya`, `Priya`, `Marcus`, `Aisha`, `Elara`, `Mara`/`Theo`, `Sarah J.`, and companies `Acme`, `Northwind`, `Lumen`, `Nimbus`, `Apex`, `Zenith`, `Fieldnote`.
+- **Hero-vs-microcopy split:** handcrafted hero prose sitting above generic stock form errors and thank-you banners.
+- **Fix:** ground claims strictly in the brief, match microcopy to the page register, and replace every virtue adjective with an observable detail or cut it.
 
 ---
 
@@ -245,11 +293,14 @@ If a critique of your design lands and you can't pinpoint why, scan this chapter
 - Eventually annoying; immediately distracting
 - **Fix:** motion has a job. If you can't say what the job is, cut it.
 
-### Slow animations
+### Slow, sluggish, or uninterruptible animations
 
-- 800ms button hover
-- 1.2s page transition
-- **Fix:** halve the duration. Then halve again. Most motion is too slow.
+- 800ms button hover or 1.2s page transitions
+- Animating high-frequency keyboard shortcuts or command palettes
+- `ease-in` on UI exits (delays initial response on click)
+- Interactive menus/dialogs driven by `@keyframes` or `isAnimating` locks that jump or drop clicks when reversed mid-flight
+- `transition: all` or elements scaling up from `scale(0)`
+- **Fix:** keep UI transitions under 300ms with `ease-out`, prefer interruptible CSS transitions (`@starting-style`) or springs, start scales from `0.9-0.95`, and never animate 100+/day keyboard actions.
 
 ### Modal stacks
 

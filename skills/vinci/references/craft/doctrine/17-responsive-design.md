@@ -139,10 +139,31 @@ Practical implications:
 
 Detect input type:
 ```css
-@media (hover: hover) { /* only on devices with a real hover */ }
+@media (hover: hover) and (pointer: fine) { /* real hover with precise pointer */ }
 @media (pointer: coarse) { /* touch */ }
 @media (pointer: fine) { /* precise pointer */ }
 ```
+
+---
+
+## Native-feeling mobile web (platform layer)
+
+Small platform-layer tells separate an interface that feels installed on a phone from a clunky browser page. Handle these with CSS and meta tags rather than user-agent sniffing:
+
+| Symptom | Fix |
+|---|---|
+| Hover state stays stuck after tapping a button or card | Gate hover styles behind `@media (hover: hover) and (pointer: fine)` (both conditions matter: some touchscreens report hover with a coarse pointer). Pair with `:active` feedback for touch. |
+| Translucent gray/blue flash on tap | Set `-webkit-tap-highlight-color: transparent` on `html`, and ensure every tappable control has its own `:active` state. |
+| Hero or bottom bar cut off under mobile browser chrome | Use `min-height: 100svh` for heroes (stable when the URL bar retracts) and `height: 100dvh` for app shells/drawers instead of `100vh`. |
+| Sluggish tap response (double-tap zoom delay) | Set `touch-action: manipulation` on interactive controls; use `touch-action: pan-y` on horizontal carousels so vertical scroll is never hijacked. |
+| Background page scrolls behind open modal/drawer | Set `overscroll-behavior: contain` on scrollable modals, drawers, and sheets. Keep default page pull-to-refresh on coarse touch unless building an app shell. |
+| Content collides with notch, Dynamic Island, or home indicator | Set `viewport-fit=cover` in the viewport meta tag and pad full-bleed/pinned chrome with `env(safe-area-inset-*)`. |
+| Mobile status bar mismatches light/dark surface | Set `<meta name="theme-color">` per color scheme (`media="(prefers-color-scheme: ...)"`). |
+| Long-press accidentally selects button text | Add `user-select: none` on pressable buttons and controls only (never on readable body copy). |
+
+**Never disable pinch-zoom:** `user-scalable=no` and `maximum-scale=1` are accessibility defects. Fix iOS focus zoom by keeping mobile inputs at `16px+`.
+
+**Emulation boundary:** Desktop device toolbars cannot reproduce sticky hover, 300ms tap delay, rubber-banding, safe areas, or mobile keyboards. Test on real hardware before calling mobile behavior verified, or record it as code-verified only.
 
 ---
 
@@ -355,9 +376,12 @@ Things to consider for print:
 - [ ] Tested at 1920px+ (large desktop)
 - [ ] No horizontal scroll at any width
 - [ ] Touch targets 44px+ on mobile
-- [ ] Body text 16px+ to avoid iOS zoom
+- [ ] Body and mobile input text 16px+ to avoid iOS zoom (never `user-scalable=no`)
+- [ ] Hover styles gated behind `@media (hover: hover) and (pointer: fine)` with `:active` touch feedback
+- [ ] `100svh` (heroes) / `100dvh` (app shells) used instead of `100vh`
+- [ ] `touch-action: manipulation`, `overscroll-behavior: contain` on overlays, and `env(safe-area-inset-*)` on full-bleed mobile chrome
+- [ ] `<meta name="theme-color">` matches light/dark surface
 - [ ] Images responsive (`srcset`, `aspect-ratio`)
-- [ ] Hover interactions have touch equivalents
 - [ ] Navigation adapts (drawer, bottom bar, sidebar) for size
 - [ ] Type and spacing scale fluidly or via breakpoints
 - [ ] Layout holds at 200% browser zoom

@@ -224,6 +224,15 @@ For live decks, less is more:
 
 For read-on-screen decks, animations are usually wrong — readers scroll at their own pace.
 
+### Animated web presentations and client reports
+
+When delivering a client progress report or pitch as an interactive webpage rather than a static slide file, treat it as a tight single-screen animated infographic story:
+
+- **One screen per slide, zero scrolling:** Keep every slide centered cleanly inside one viewport with bold display type and clear visual takeaways.
+- **Visual metaphors beat bullet lists:** Use rising data bars, concise callout bubbles, and playful visual transitions (for example, visually dismissing resolved negatives rather than writing prose paragraphs about them).
+- **Accessible playback:** Support optional auto-advance alongside keyboard navigation, explicit pause control, and an instant settled static view for `prefers-reduced-motion` and PDF export.
+- **Close strong:** End on a clear, confident recommendation or call to action rather than a cluttered appendix.
+
 ---
 
 ## Hero moments

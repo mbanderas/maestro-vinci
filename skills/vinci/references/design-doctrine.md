@@ -51,7 +51,7 @@ Design quality depends on decision order, not accumulated decoration.
 
 1. Classify both task mode and change scope. A targeted edit never licenses a redesign.
 2. Inspect incumbent tokens, components, content, states, and shipped surfaces before deciding.
-3. State a direction in observable terms: type, color, density, edges, motion, imagery, exclusions, and one brief-derived move.
+3. State a direction in observable terms: type, color, density, edges, motion, imagery, exclusions, and one brief-derived move. For an extension, new artifact, redesign, or critique, also compose the whole experience (focal order, rhythm, progression, continuity) with "Compose the experience" in `design-operations.md`.
 4. Build structure -> layout -> typography -> surfaces -> states -> responsive -> motion.
 5. Stress realistic content, counts, missing assets, failure states, keyboard, phone width, reduced motion, and zoom.
 6. Render, inspect, repair highest-leverage defect, then re-render.
@@ -59,8 +59,11 @@ Design quality depends on decision order, not accumulated decoration.
 
 Detailed method: `design-operations.md`. Rendered interactive-interface rubric:
 `interface-evaluation.md`. Visual verification loop: `visual-validation.md`.
+Motion choreography catalog: `catalog/motion-patterns.md`. Multi-brief bake-off
+suite: `benchmarks.md`. Local layout-agnostic QA scripts: `scripts/copy-lint.mjs`
+and `scripts/page-check.mjs`.
 
-Optional runtime supplements add task-specific pressure. `impeccable` helps frontend craft and bounded refinement. `design-taste-frontend` helps landing pages, portfolios, and marketing redesigns resist repeated AI patterns. Neither overrides project truth, corpus evidence, the target stack, accessibility, or factual integrity.
+Keep every visual, motion, and verification rule self-contained inside target-project truth and Vinci's canonical doctrine. Never defer creative direction to an external template pack or house-style preset.
 
 ---
 
@@ -103,45 +106,105 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
 - Body text contrast >= 4.5:1; large text and UI >= 3:1.
 - No pure black on pure white; off-black on off-white.
 - Color never the sole indicator of meaning (pair with icon, text, position).
-- One primary, used like punctuation. Most surface area is neutral.
-- 60-30-10 split: 60% neutral, 30% supporting, 10% accent.
+- One primary, used like punctuation.
+- Compose color in three roles: dominant, supporting, accent. Starting
+  profiles: marketing and flagship websites 60-30-10; transactional websites
+  70-20-10; product applications 70-25-5; analytical dashboards 75-20-5; dense
+  administrative interfaces 80-15-5. These are starting points, not pixel
+  quotas. The dominant role is often neutral but need not be. Status colors and
+  data-series identities sit outside the brand accent budget. For a new
+  artifact, redesign, or critique of a digital surface, read "Adaptive
+  chromatic composition" in chapter 05 before assigning color.
 - Functional colors (red / green / amber / blue) reserved for semantic meaning.
 - Prefer OKLCH for new palettes (perceptual lightness). Lock L and C, sweep H
   for harmonic palettes; sweep L for smooth ramps.
 - Token system: primitive (palette) -> semantic (roles) -> component (rare).
 - Dark mode: lift background to off-black, drop text to off-white, lighten
-  brand. Never literal invert.
+  brand, set `color-scheme: dark` on `<html>`, and style native `<select>`
+  surfaces explicitly. Never literal invert.
+- Neutral surfaces + edge color (strong option for dashboards and dense
+  workspaces): keep card fills near-neutral and put hue on 1px hairlines,
+  active outlines, icons, data marks, and the primary button. If a soft tinted
+  gradient hurts text legibility, strengthen the outline instead of the fill.
+  Avoid outline inside outline (nested tiles take an inset fill, no second
+  border).
 
 ### Layout & spacing (chapter 06)
 - Spacing from a scale (4/8/12/16/24/32/48/64 or the 8px-base variant).
 - `gap` on flex/grid for siblings. Not margins.
 - Every element shares an edge or center with another.
 - Hierarchy unambiguous on first look (size > contrast > position).
-- One focal element per major section.
+- One focal element per major section, unless equally important tasks share the lead.
 - Whitespace is a tool, not a leftover.
 - Optical alignment over mathematical alignment when they disagree.
 
 ### Content & copy (chapter 07)
+- Show, do not tell: lead screens with graphics drawn from real data or subject
+  matter, and trim prose until the layout breathes. Cut walls of text where a
+  chart, infographic, icon-backed layout, or diagram communicates faster.
 - No lorem, no "Headline goes here," no "Click here," no "Learn more,"
   no "Coming soon."
+- Cut timid qualifiers ("we checked," "measured") and never leak internal state
+  keys, AI model names, or self-describing design labels ("illustrated card,"
+  "co-branded") into user-facing copy.
+- Shorten copy rather than accepting awkward wraps; define technical jargon at
+  the point of use; never duplicate the same claim or tag twice on one screen.
 - Sentence case for most UI. Title Case only for proper headlines.
 - No throat-clearing ("just," "really," "please," "kindly," "very").
 - No marketing voice in product UI.
-- Specifics over generics: "Maya" not "User"; "$2,840" not "$1,234."
+- Specifics over generics: "Nadia" not "User"; "$2,840" not "$1,234." Avoid
+  overused LLM default-cast names (Maya, Priya, Marcus, Elara, Acme, Northwind).
+- Locale-safe formatting: use `Intl.DateTimeFormat`, `Intl.NumberFormat`, and
+  `Intl.PluralRules`; switch relative timestamps to absolute dates after a week;
+  mark brand names and code tokens with `translate="no"`.
 - Match the brand voice on marketing surfaces. Functional voice on functional
   surfaces.
 
-### Imagery & icons (chapter 08)
+### Imagery, art generation & data visuals (chapter 08)
+- Auto-detect art-generation capability at startup (native image tools, MCP
+  connectors such as Higgsfield or image/video servers, image subagents,
+  user-authorized signed-in web art studios, or existing repo art libraries).
+  When available, combine bespoke art with real-code data visuals and motion
+  instead of defaulting to pure-code geometric shells.
+- Split the work cleanly: art models draw scenes, heroes, bands, characters,
+  and photoreal subjects; real code draws charts, infographics, diagrams, UI,
+  and interface text (never raster-generated charts or UI text).
+- Art frames the page; data fills working cards. Keep faces and focal points
+  unobstructed from 1024px to 2400px, use clean alpha cutouts (never dark-baked
+  edges on light grounds), pair matched day/night scenes for theme switches,
+  and inspect every generated asset at full size before optimizing to slot-sized
+  WebP/AVIF.
+- Use rich, honest real-code data visuals: waffle/unit grids, open score dials
+  (verified across every numeric state), radars, hairline telemetry ledgers,
+  stage tracks, and ranked bars with printed values. Keep unmeasured/pending
+  periods visually distinct (gap, open mark, or hatch) from a measured `0`, and
+  never connect trend lines across incompatible measurement methods.
 - Icons from one set, sized consistently for context.
 - Logos in vector, right variant for the surface.
-- Placeholders labeled as placeholders. No fake-real screenshots, no
-  hand-drawn SVG "team collaboration" abstractions.
+- Placeholders labeled as placeholders (and labelled examples on inactive
+  features; never stale "Example" chips on live results). No fake-real
+  screenshots, no hand-drawn SVG "team collaboration" abstractions.
 - Emoji as icons is a tell; reserve emoji for genuinely casual contexts.
 
 ### Motion & animation (chapter 09)
 - Motion explains a state change. If you cannot say what it explains, cut it.
-- Easing: ease-out for entering, ease-in for exiting.
-- Most motion is too slow. Try halving the duration. Then halve again.
+- Gate motion by interaction frequency: never animate 100+/day or
+  keyboard-initiated actions (shortcuts, command palettes).
+- Keep continuity across state changes and navigation (chapter 09).
+- Easing: strong `ease-out` for UI entries and exits; `ease-in-out` for
+  on-screen repositioning. Avoid `ease-in` on interactive exits (it delays the
+  initial response).
+- Prefer interruptible CSS transitions (with `@starting-style`) or springs over
+  `@keyframes` for interactive UI. Never animate from `scale(0)` (start at
+  `0.9-0.95` + opacity) and never write `transition: all`.
+- Most UI control transitions stay under 300ms (modals, drawers, and toasts up
+  to 400-500ms). Data-visual arrival choreography (dials, bars, radars, pip
+  waffles) plays once on reveal inside ~0.7-0.9s, never loops, causes zero
+  layout shift, and renders its final settled state immediately under reduced
+  motion, print, and PDF export.
+- Cross-fade day/night theme artwork (~400-900ms) instead of hard-swapping,
+  avoid whole-page flashes on view/tab switches (~120ms cross-fade), and show
+  animated working/agent indicators only while real work is running.
 - One motion language across the design.
 - `prefers-reduced-motion: reduce` respected for every animation.
 - No motion for decoration.
@@ -199,8 +262,12 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
 ### Responsive (chapter 17)
 - Test at 320 / 768 / 1024 / 1440 / 1920+.
 - No horizontal scroll at any width.
-- Body 16px+ on mobile (prevents iOS zoom).
-- Hover interactions have touch equivalents.
+- Body and mobile inputs 16px+ (prevents iOS zoom).
+- Gate hover behind `@media (hover: hover) and (pointer: fine)` to avoid sticky
+  touch hover; provide `:active` feedback and touch equivalents.
+- Use `100svh` for heroes and `100dvh` for app shells/drawers instead of `100vh`;
+  apply `touch-action: manipulation`, `overscroll-behavior: contain` on
+  overlays, and `env(safe-area-inset-*)` on full-bleed mobile chrome.
 - Navigation adapts: drawer / bottom bar / sidebar / collapsed sidebar.
 - Mobile-first defends against "I'll make it responsive later."
 
@@ -289,7 +356,19 @@ compact checklist is `craft/checklists/pitfalls.md`.
 
 - Default Inter / Roboto / Arial with no character
 - Purple-to-pink gradient hero
-- Card with 4px left-border accent stripe (2020 SaaS look)
+- 2nd-generation "anti-slop" defaults: warm cream (`#F4F1EA`) + high-contrast
+  serif + terracotta (`#D97757`), near-black + single acid-green/vermilion
+  accent, or hairline broadsheet columns applied regardless of subject
+- Template chrome: tracked ALL-CAPS eyebrow above every heading, single
+  italic/colored accent word in every headline, middle-dot meta strings
+  (`A · B · C`), `→` appended to every button/link, or `01 / 02 / 03` numbering
+  on non-sequential content
+- Card with 4px left-border accent stripe (2020 SaaS look) or colored-stripe KPI
+  boxes and generic blue tinted panels
+- Glossy 3D AI renders (glass orbs, neon ribbons, purple-pink glow), grey cards
+  on grey grounds, or dark-baked art cutouts dropped onto light surfaces
+- Text-heavy screens lacking graphics, charts, infographics, or diagrams where
+  visual synthesis belongs
 - Emoji as iconography (rocket, lightbulb, sparkle)
 - Hand-drawn SVG of "team collaboration"
 - Three stats in a row with no source
@@ -307,6 +386,14 @@ compact checklist is `craft/checklists/pitfalls.md`.
 - "Click here," "Learn more," "Coming soon"
 - Title Case Everywhere on buttons
 - All caps as emphasis
+- 2nd-generation LLM copy tells: smug virtue words ("honest," "quiet,"
+  "thoughtful," "intentional"), invented decorative specifics ("Batch No. 047"),
+  negation runs ("No X, no Y"), two-fragment headings ("Twelve rooms. Three ways
+  to stay."), default-cast names (Maya, Priya, Marcus, Acme, Northwind), stale
+  copyright years, and bespoke hero copy paired with generic stock form errors
+- Timid qualifiers ("we checked," "measured"), leaked internal state strings or
+  model names, self-describing design labels ("illustrated card"), and
+  duplicated claims or badges on the same screen
 
 ### Layout tells
 
@@ -329,9 +416,10 @@ compact checklist is `craft/checklists/pitfalls.md`.
 
 ### Motion tells
 
-- Animations on everything
-- Same easing entering and exiting
+- Animations on everything or on high-frequency keyboard actions
+- Sluggish `ease-in` on UI exits or non-interruptible `@keyframes` on interactive controls
 - Durations too slow (800ms button hover)
+- `transition: all` or animating from `scale(0)`
 - `prefers-reduced-motion` not respected
 
 ### Process tells

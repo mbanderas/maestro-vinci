@@ -4,7 +4,7 @@ Use for full interface authoring, redesign, extension, critique, or "make it bet
 
 ## Authority
 
-Target repository truth, user constraints, and Designer's approved corpus lead. External supplements sharpen a pass; they do not choose the product, replace the stack, invent facts, or override accessibility.
+Target repository truth, user constraints, and Designer's approved corpus lead. Never defer direction to an external template pack, replace the stack unasked, invent facts, or override accessibility.
 
 ## 1. Classify two independent dimensions
 
@@ -24,6 +24,15 @@ Never turn a targeted request into a redesign. Never trigger redesign from a com
 
 Read the applicable repository instructions. Inspect the incumbent tokens, theme, typography, components, copy, imagery, interaction states, and two or three same-type shipped surfaces. Identify what must remain, what may extend, and what visibly fails.
 
+Automatically detect available visual and art-generation capabilities at startup:
+
+1. Check active session tools and MCP servers for image, illustration, or video generators (for example, Higgsfield, Replicate, fal, OpenAI image, Gemini/Imagen, or an `image-generator` subagent).
+2. Check whether existing project art libraries, character sheets, style anchors, or local generation scripts already exist in the repository.
+3. If no direct API/MCP art tool is connected (or a connector lacks credits) and browser automation is available on a user-authorized signed-in web art studio (such as a Higgsfield web session on an unlimited plan), confirm use cleanly without ever handling passwords or purchasing credits.
+4. Record the detected capability in your plan:
+   - **Art generator available:** design visual-first with bespoke art-directed scenes, heroes, day/night pairs, or character art paired with real-code charts, infographics, diagrams, and motion, rather than defaulting to pure-code geometric placeholders.
+   - **No art generator available:** still lead visually using real-code data visualizations (waffles, dials, radars, diagrams, interactive demos), crisp iconography, licensed/project photography, and expressive typography; build production-ready art slots with measured aspect ratios and ready-to-run art prompts, and note in handoff that connecting an art generator unlocks bespoke illustration passes.
+
 If no usable system exists, infer audience, primary task, content shape, constraints, risk, and success criteria. State material inferences. Do not invent product claims or hidden requirements.
 
 ## 3. Set direction before code
@@ -34,9 +43,40 @@ Write an internal direction statement:
 2. give three adjectives tied to observable choices;
 3. state type, color, density, edges, motion, and imagery behavior;
 4. state what the design deliberately is not;
-5. name one bold, brief-derived move.
+5. name one bold, brief-derived move;
+6. for each major surface, name what the user notices first, understands second, and acts on next.
 
 Define or adopt named scales. Treat exact ratios, accent counts, radii, and density as contextual decisions, not universal taste laws. Block the page or screen as ranked content before styling. One primary action is a strong default, not a rule for tools that legitimately support several peer actions.
+
+### Compose the experience
+
+The aim is not to make a digital experience look like a movie. It is to make the whole experience intentionally composed, not only its components. Apply this step to a new artifact, redesign, or critique. For an extension, compose the added surface within the incumbent hierarchy and rhythm. A targeted edit does not reopen composition. Project requirements and the established design system take precedence.
+
+**Focal order.** Treat each viewport, major section, and application workspace as one composition. Rank its content by what the user should notice first, understand second, and act on next. Give focal points equal weight only when they represent equally important tasks. Do not manufacture an action for a surface that exists to be read or monitored. Establish foreground, supporting information, and background through scale, typography, contrast, position, and spacing, and use negative space to isolate important information. Frame demonstrations, charts, evidence, and interactions around what they must show ([framing](craft/doctrine/06-layout-and-spacing.md#framing)).
+
+**Rhythm and pacing.** Design a sequence of compositions, not a collection of separately styled components.
+
+- Build rhythm from spacing, typography, alignment, repetition, and intentional variation.
+- Where the content calls for it, alternate information density, breathing space, evidence, and emphasis.
+- Avoid monotonous runs of equally sized cards, identical sections, and repeated layouts. Keep repetition where parallel content benefits from it.
+- Make the move from one section to the next show how they relate and how the experience progresses.
+- Let a dense workspace stay efficient. Do not add whitespace or scrolling for looks.
+
+**Progression.** Adapt the sequence to the medium and to what the user came to do.
+
+| Medium | Typical progression or priority |
+|---|---|
+| Marketing website | establish relevance, explain the value, demonstrate evidence, resolve uncertainty, enable action |
+| Dashboard | orient the user, communicate what changed, explain why it matters, enable action, show the result |
+| Workspace | prioritize the current task, relevant context, decisions, and feedback |
+| Editorial experience | establish context, develop understanding, reveal the conclusion |
+| Experience / showcase | open with the work itself, sustain spatial or narrative curiosity, keep orientation and exits clear |
+
+For decks, use the [narrative structures](craft/doctrine/15-decks-and-presentations.md#narrative-structure) in chapter 15.
+
+These are starting points, not section checklists. Drop a step that has no real content, and never invent evidence, a change, or a result to fill one. Do not force a linear narrative onto an interface built for exploration or frequent non-linear work. Compose each view's focal order, keep the user oriented, and let them choose the route.
+
+**Continuity and color.** Plan what persists across state changes and navigation ([continuity](craft/doctrine/09-motion-and-animation.md#continuity)). The focal order must hold with color removed. Assign color with [adaptive chromatic composition](craft/doctrine/05-color.md#adaptive-chromatic-composition).
 
 ## 4. Build coarse to fine
 
@@ -52,6 +92,17 @@ Build in this order:
 8. raster imagery when the brief needs it.
 
 Prefer proximity before dividers, dividers before surfaces, and surfaces before card containers. A card represents a discrete object. Express hierarchy with few signals. A distinctive move must come from content, brand, or task and survive removal testing: removing it should make the work less identifiable or less useful.
+
+Design visual-first and friction-light across every sibling surface:
+
+- Lead each screen with a graphic drawn from its own data or subject (chart, infographic, diagram, live product visual, or framing artwork), and cut prose until the screen breathes. One strong sentence plus one focal figure and visual beats walls of explanatory copy or redundant small tiles.
+- Fold already-passing or low-priority states and surface gaps, conclusions, and an unmistakable next action first.
+- Default to smart presets (for example, All, Highest impact, Quick wins) rather than forcing non-technical users to hunt through long checkbox lists, and auto-fill known form fields while noting where values came from.
+- Never bury core application areas inside a generic "More" menu. Use clear top-level navigation (collapsible single-open sidebar accordion, compact sibling page strip, icon rail on mid-widths without reflow, or a searchable Cmd/Ctrl-K contents atlas that dims non-matches instead of jumpy hiding).
+- Maintain one consistent clickable-button grammar (clear fill, edge, selected state, and hover/press feedback), avoid single-item dropdowns and stray horizontal scrollbars on nav bars, style disclosures with a leading icon and rotating chevron rather than raw browser triangles, and prefer modals over inline panels that shove the page down when preserving flow matters.
+- Carry the same visual bar across every sibling page in scope; polishing two flagship views while leaving adjacent screens dense and text-heavy reads as unfinished.
+
+Keep frontend implementation minimal and fast without visual degradation. Write the smallest amount of semantic HTML, CSS, and JavaScript that delivers the direction cleanly. Do not build speculative abstractions, wrapper layers, or configurable hooks for single-use surfaces, and prefer native platform features (`@starting-style`, CSS transitions, container queries, `<dialog>`, native `<select>`) over extra libraries unless the interaction genuinely requires one. Optimize speed by batching DOM reads before writes (no layout thrashing), preparing destination routes on brief hover intent (~150-180ms) rather than eager viewport pre-rendering, serving immutable content-hashed brand assets, and streaming secondary data after first paint with bounded concurrency, without downgrading art quality or stripping intentional transitions.
 
 ## 5. Stress while building
 
@@ -141,13 +192,16 @@ PREFERENCES
 VERIFIED OK
 ```
 
-## 8. Use supplements without surrendering judgment
+When auditing a large frontend codebase for code-level defects (accessibility attributes, form ergonomics, animation properties, responsive tokens), you may group findings by file in terse `file:line - issue -> fix` form after the top structural summary.
 
-- `impeccable`: use for frontend authoring, refinement, hardening, or critique. Load one relevant playbook and its craft floor. Do not run project-init, documentation, hooks, or repair commands unless requested.
-- `design-taste-frontend`: use only for landing pages, portfolios, and marketing redesigns. Infer its variance, motion, and density dials from the brief. Mine its anti-tell audit; ignore its stack defaults and any rule that conflicts with the incumbent product or Designer evidence.
-- `imagegen`: use an available runtime image-generation capability when a raster concept or asset materially helps. Never generate imagery merely to satisfy a checklist.
+Benchmark against award-caliber references from the first review rather than only against the previous build, and run this nine-point visual-first lens on every screen: (1) text too long, (2) language too technical for non-technical readers, (3) too much text overall, (4) convoluted UX, (5) unclear UI or inconsistent controls, (6) text where a graphic belongs, (7) missing charts, infographics, or visual conclusions, (8) craft gap versus world-class references, and (9) missing purposeful motion or interaction satisfaction. Present rendered screenshots (both themes where supported) and a lightweight visual option sheet with one clear recommendation instead of prose-only walkthroughs.
 
-If a supplement that should activate is unavailable, continue with Designer's canonical doctrine and record that pass as `not-run`; never weaken the result silently.
+## 8. Capture project taste and use visual tools deliberately
+
+- **Separate three layers of project context:** keep product truth (audience, goals, domain vocabulary, confirmed claims), shared visual system (tokens, components, explicit rule exceptions with reasons), and per-surface intent (whether a route exists to persuade, operate, read, or experience) distinct so one surface's conventions do not bleed into another.
+- **Learn from session corrections:** when a reviewer refines work across turns, track five signals: explicit corrections, silent user edits to generated files, repeated nudges (record the final target, not each step), reverts or rejections, and confirmed non-obvious choices. Before persisting any project rule, confirm the reason with the user (never invent a "why"), and prefer an executable lint, token constraint, or test over long prose.
+- **Scoped rule exceptions:** when an intentional brand decision legitimately trips a craft rule (for example, an established brand typeface or literal trade terminology), record the exact rule, value, scope, and reason rather than disabling the rule globally.
+- **Art-generation protocol:** when an art generator is detected, use it for editorial scenes, heroes, bands, day/night pairs, photoreal subjects, or consistent brand characters, while keeping all charts, diagrams, UI controls, and interface text in real code. Measure target container aspect ratios first, guard prompts against AI art clichés (glowing orbs, neon trails, purple/pink halos, plastic CGI people, floating shimmer dots in video), inspect every plate at full size before adopting, match night scenes to day references so theme switches cross-fade seamlessly, keep cutouts clean-alpha (never dark-baked on light pages), and optimize to slot-sized WebP/AVIF without visible quality loss. Never generate imagery merely to satisfy a checklist.
 
 ## 9. Stop conditions
 
