@@ -84,7 +84,7 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
   <style>
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; color: #16181c; background: #f6f5f2; padding: 24px; }
     main { max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+    h1 { font-size: 24px; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
     p { font-size: 16px; line-height: 1.5; margin: 0 0 16px; text-wrap: pretty; }
     input { font-size: 16px; padding: 10px 12px; }
     button { min-height: 44px; min-width: 44px; padding: 10px 16px; }
@@ -92,8 +92,8 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
 </head>
 <body>
   <main>
-    <h1>Field instruments for coastal research</h1>
-    <p>Every enclosure ships pressure-tested for cold salt fog across winter field seasons.</p>
+    <h1>Coastal field sensors</h1>
+    <p>Every enclosure ships calibrated for cold salt fog and steady winter weather across coastal monitoring stations worldwide.</p>
     <label for="email">Work email</label>
     <input id="email" type="email" />
     <button type="button">Request spec sheet</button>

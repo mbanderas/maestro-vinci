@@ -20,6 +20,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import http from "node:http";
+import net from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -151,17 +152,31 @@ async function startStaticServer(targetFile, rootDir) {
   return { server, url: `http://127.0.0.1:${port}${rel}` };
 }
 
+async function getFreePort() {
+  return new Promise((res, rej) => {
+    const srv = net.createServer();
+    srv.unref();
+    srv.on("error", rej);
+    srv.listen(0, "127.0.0.1", () => {
+      const { port } = srv.address();
+      srv.close(() => res(port));
+    });
+  });
+}
+
 async function launchChrome(browserPath, profileDir) {
-  const port = 9400 + (process.pid % 400);
+  const port = await getFreePort();
   const args = [
     "--headless=new",
     `--remote-debugging-port=${port}`,
+    "--remote-debugging-address=127.0.0.1",
     `--user-data-dir=${profileDir}`,
     "--no-first-run",
     "--no-default-browser-check",
     "--disable-background-networking",
     "--disable-extensions",
     "--disable-dev-shm-usage",
+    "--disable-gpu",
     "--use-gl=angle",
     "--use-angle=swiftshader",
     "--enable-unsafe-swiftshader",
@@ -171,9 +186,14 @@ async function launchChrome(browserPath, profileDir) {
     args.push("--no-sandbox");
   }
   args.push("about:blank");
-  const proc = spawn(browserPath, args, { stdio: "ignore", windowsHide: true });
+  const proc = spawn(browserPath, args, { stdio: ["ignore", "ignore", "pipe"], windowsHide: true });
+  let stderr = "";
+  proc.stderr?.on("data", (chunk) => {
+    if (stderr.length < 1500) stderr += chunk.toString("utf8");
+  });
 
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 120; i++) {
+    if (proc.exitCode !== null) break;
     try {
       const res = await fetch(`http://127.0.0.1:${port}/json/version`);
       if (res.ok) {
@@ -181,10 +201,11 @@ async function launchChrome(browserPath, profileDir) {
         return { proc, wsUrl: info.webSocketDebuggerUrl };
       }
     } catch {}
-    await sleep(200);
+    await sleep(250);
   }
   try { proc.kill("SIGKILL"); } catch {}
-  throw new Error("Headless browser failed to start");
+  const detail = stderr.trim().split(/\r?\n/).slice(-3).join(" | ");
+  throw new Error(`Headless browser failed to start${detail ? `: ${detail}` : ""}`);
 }
 
 const buildAuditExpr = (targetWidth) => `(() => {
