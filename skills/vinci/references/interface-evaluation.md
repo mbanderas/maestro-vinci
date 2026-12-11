@@ -37,7 +37,7 @@ Score each category from 0 to 4, then calculate `points = anchor / 4 x weight`.
 | 3 | Strong, deliberate, consistent, and verified |
 | 4 | Exceptional, distinctive, task-serving, and verified under stress |
 
-An anchor needs evidence. Examples: blur-test hierarchy, primary-action location, measured alignment, line measure, contrast ratio, observed state list, tested widths, keyboard route, exact weak string, repeated distinctive move, token exceptions, console result.
+An anchor needs evidence. Examples: blur-test hierarchy, primary-action location, measured alignment, line measure, contrast ratio, observed state list, tested widths, keyboard route, exact weak string, repeated distinctive move, token exceptions, console result, intended against observed focal order, whole-sequence capture, before and after captures of a state change, walked primary task.
 
 ## Automatic rejection
 
@@ -49,9 +49,9 @@ Any one rejects the interface regardless of total score:
 4. primary-content horizontal scroll at 320px or clipping at 200% zoom;
 5. missing empty, loading, or error state on a surface that can enter it;
 6. meaning conveyed by color alone;
-7. fabricated logo, customer, testimonial, statistic, certification, or product capability presented as real;
-8. placeholder or lorem content in delivered work;
-9. initial-render console error or failed required asset;
+7. fabricated logo, customer, testimonial, statistic, certification, or product capability presented as real, unmeasured/pending data drawn as a solid `0`, or stale "Example" badges left on live real data;
+8. placeholder or lorem content, internal state/model leakage, or unrequested fallback font (such as Times) in delivered work;
+9. initial-render console error, failed required asset, or raster-generated image standing in for a real data chart or live UI text;
 10. non-trivial motion without a reduced-motion path;
 11. destructive action without confirmation, undo, or explicit consequence;
 12. touch target below the WCAG hard floor on a touch surface.
@@ -72,9 +72,11 @@ Additionally require zero automatic rejections and no category below half its av
 
 ## Anti-slop interpretation
 
-Distinctiveness is not decoration count. Score it from one repeated, brief-derived decision that helps the task. Penalize framework-default composition, generic centered hero plus equal cards, arbitrary gradients, stretched decorative pills, unearned fixed-height stages, card soup, decorative dashboards, fake proof, interchangeable copy, and motion without a job. Do not penalize a conventional pattern that is correct for a high-frequency product task.
+Distinctiveness is not decoration count. Score it from one repeated, brief-derived decision that helps the task. Penalize framework-default composition, generic centered hero plus equal cards, arbitrary gradients, stretched decorative pills, unearned fixed-height stages, card soup, colored-stripe KPI boxes, tinted-panel AI dashboards, glossy 3D orb/neon art, decorative accent repetition, text-heavy walls lacking charts/diagrams/infographics where visual synthesis belongs, primary areas buried inside "More" menus, inconsistent controls that do not read as buttons, focal points that compete without representing equally important tasks, decorative dashboards, fake proof, interchangeable copy, and motion without a job. Do not penalize a conventional pattern that is correct for a high-frequency product task.
 
-For a public website, inspect the whole page as a sequence as well as each section in isolation. Look for repeated layouts and interchangeable imagery that weaken the subject. When judging a distinctive direction, temporarily hide the name and logo and ask what observable choices still express the brief. Use this as a diagnostic, not proof that a design is original or a reason to make routine controls unfamiliar.
+For a new or redesigned surface, or a critique, inspect the whole sequence as well as each part, using the [composition inspection](visual-validation.md#inspect-composition). Composition observations are evidence for the categories above, not a separate score. Count each one once, where its effect on the user lands. Judge it against the actual task: do not penalize an efficient dense workspace for lacking breathing space, or an exploratory or non-linear interface for lacking a narrative.
+
+On a public website, look for repeated layouts and interchangeable imagery that weaken the subject. When judging a distinctive direction, temporarily hide the name and logo and ask what observable choices still express the brief. Use this as a diagnostic, not proof that a design is original or a reason to make routine controls unfamiliar.
 
 ## Output record
 

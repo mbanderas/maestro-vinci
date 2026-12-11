@@ -89,7 +89,7 @@ Same API, scoped to the tab. Cleared when the tab closes. Useful for transient s
 
 ### URL state
 
-For anything you'd want to share — current view, selected item, filters — the URL is the right home. Hash params for HTML-file prototypes:
+Reflect stateful UI in the URL so views are deep-linkable and survive refresh or back navigation: filters, active tabs, sort order, pagination, and expanded panels belong in query params (or hash params in standalone HTML prototypes):
 
 ```jsx
 function useHashState(key, initial) {
@@ -180,6 +180,22 @@ Set `failRate: 0.2` during prototype review so the error state actually shows up
 
 ---
 
+### Real vs. unmeasured vs. example data
+
+Keep data honesty strict across prototypes, dashboards, and live products:
+
+- **Unmeasured (`Pending`) is not zero:** Render missing or unmeasured periods as a gap, an open mark, or a hatched bar — never as a solid `0`. Never draw a delta or trend line connecting scores measured by incompatible methods.
+- **Labelled examples only when inactive:** Unconfigured or disabled features may show clearly labelled sample figures ("Example. Sample figures"). Real live results must never carry stale "Example" chips.
+- **Default to smart presets, not checkbox walls:** On action or fix-plan dialogs, pre-select the sensible default and offer one-click presets (All, Highest impact, Quick wins) instead of making non-technical users hunt through long lists of checkboxes. Auto-fill fields from known account data and note where each value came from.
+
+### Speed without visual degradation
+
+Optimize slow views without degrading image quality, dropping intentional arrival reveals, or swapping real content for fake placeholders:
+
+- **Eliminate script freezes first:** Batch all DOM style/layout reads before DOM writes to prevent layout thrashing.
+- **Prepare on hover intent, not viewport visibility:** Prefetch or warm a destination route after `~150-180ms` of pointer hover rather than triggering server renders for every visible link.
+- **Stream secondary data cleanly:** Render primary above-the-fold state immediately and stream slower per-item reads after first paint with bounded concurrency, keeping immutable brand assets on content-hashed URLs.
+
 ## Sample data
 
 Generic sample data ("Item 1, Item 2, Item 3") makes the design feel half-finished. Realistic sample data makes it convincing.
@@ -190,8 +206,8 @@ A diverse, plausible set:
 
 ```js
 const SAMPLE_NAMES = [
-  'Maya Anders', 'Yuki Tanaka', 'Constantine Papadopoulos',
-  'Aaliyah Johnson', 'Lars Eriksson', 'Priya Krishnamurthy',
+  'Nadia Benali', 'Yuki Tanaka', 'Constantine Papadopoulos',
+  'Tessa Osei', 'Lars Eriksson', 'Deepa Subramanian',
   'Wei Chen', 'Fatima Al-Rashid', 'Oliver Bennett',
   'Sofía García', 'Yi Wu', 'Madeline O\'Connor',
 ];
@@ -228,7 +244,7 @@ const SAMPLE_DATES = [
 ];
 ```
 
-Use relative date formatting in the UI ("2 hours ago," "yesterday," "Apr 12") rather than absolute timestamps.
+Use locale-aware formatting (`Intl.DateTimeFormat`, `Intl.NumberFormat`, `Intl.PluralRules`). Use relative dates for recent events ("2 hours ago," "yesterday"), then switch to an absolute date after a week (never "340 days ago").
 
 ### Content
 

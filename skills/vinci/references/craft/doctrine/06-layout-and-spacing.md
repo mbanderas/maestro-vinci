@@ -186,7 +186,7 @@ The most underused design element. Whitespace:
 - **Breathes** density into something readable
 - **Signals confidence** — generous whitespace says "I have nothing to prove"
 
-When in doubt, **add space, not stuff**. The temptation when something feels empty is to add an element. Usually the right move is to give what's already there more room.
+When in doubt, **add space, not stuff**. The temptation when something feels empty is to add an element. Usually the right move is to give what's already there more room. The exception is a dense workspace, where added space has to help the task enough to justify what it pushes out of view.
 
 ### The proximity principle
 
@@ -210,7 +210,7 @@ Pick a density and commit to it:
 | Balanced | 16-24px | 1.5 | 16-32 | Most product UI |
 | Compact | 8-12px | 1.4 | 8-16 | Dashboards, tables, dev tools |
 
-Switching density mid-design is a giveaway that the system wasn't planned. A compact dashboard with a marketing-density modal feels broken.
+Switching density mid-design is a giveaway that the system wasn't planned. A compact dashboard with a marketing-density modal feels broken. The commitment is to one system of scale and component sizing. Pacing can still vary how much information each section holds.
 
 ---
 
@@ -223,6 +223,12 @@ Layout reinforces type and color hierarchy. Three tools:
 3. **Isolation.** A single element surrounded by whitespace reads as more important than a cluster.
 
 A well-laid-out page tells the viewer **where to look first** without them having to think about it.
+
+---
+
+## Framing
+
+Frame a product demonstration, chart, piece of evidence, or interaction around what it has to show. Choose its size, crop, caption, and surroundings so the point is readable as displayed, without cutting away context the viewer needs to judge it honestly.
 
 ---
 
@@ -270,7 +276,7 @@ Old, but still a workhorse for dashboards and admin UIs. CSS grid handles it cle
     "footer footer footer";
   grid-template-columns: 240px 1fr 320px;
   grid-template-rows: 64px 1fr 48px;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 ```
 
@@ -298,6 +304,7 @@ When laying out a card or content tile:
 - Consistent **aspect ratios** for any imagery
 - A clear **hierarchy** within the card — one element is biggest, one is the action
 - Avoid "centered everything" — left-align is almost always better for cards with mixed-length content
+- **Protect flex rows from overflow and squishing:** give truncating text children `min-width: 0` (`min-w-0`), and give avatars, icons, and fixed-size thumbnails `flex-shrink: 0` so long labels never squash them into ovals.
 
 ---
 

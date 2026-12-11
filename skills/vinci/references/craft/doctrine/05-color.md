@@ -199,14 +199,43 @@ Pick a hue, lock L and step it, and you get a harmonious scale automatically.
 
 ---
 
-## Accent strategy
+## Adaptive chromatic composition
 
-Most surface area should be **neutral**. Accent colors *point*, they don't *fill*.
+Apply the cinematographic 60-30-10 principle as a contextual composition heuristic for websites, applications, dashboards, and other digital experiences. Accent colors *point*, they don't *fill*.
 
-A useful ratio: **60-30-10**:
-- 60% neutral background
-- 30% supporting (slightly differentiated surfaces, dividers, secondary text)
-- 10% accent / primary
+### Composition roles
+
+- **Dominant** establishes the environment, atmosphere, and visual foundation. It is often a neutral, especially on product surfaces, but a brand or an intended mood can make it a color.
+- **Supporting** establishes structure, depth, grouping, and informational relationships.
+- **Accent** directs attention to meaningful actions, information, and focal points.
+
+### Composition profiles
+
+Select a profile by the purpose of the surface. Figures are dominant-supporting-accent.
+
+| Surface | Starting profile |
+|---|---|
+| Marketing and flagship websites | 60-30-10 |
+| Transactional websites | 70-20-10 |
+| Product applications | 70-25-5 |
+| Analytical dashboards | 75-20-5 |
+| Dense administrative interfaces | 80-15-5 |
+
+These ratios are starting points, not mandatory pixel percentages. Adapt them to the brand, content, information density, interaction model, and intended emotional response.
+
+### Execution
+
+1. Inspect the incumbent brand, palette, design system, and product requirements.
+2. Identify the primary user task and the intended focal points.
+3. Assign existing semantic tokens to the dominant, supporting, and accent roles.
+4. Establish hierarchy through typography, position, scale, and spacing before applying color.
+5. Compose each major section deliberately, reserving stronger chromatic emphasis for meaningful content and actions.
+6. Maintain semantic status colors, data-series identities, accessibility, and interaction affordances independently of the brand accent budget.
+7. Evaluate light and dark themes separately.
+
+Check the result on rendered output with the composition inspection in [Visual validation](../../visual-validation.md). Never add color merely to satisfy a ratio. Never remove a necessary semantic or accessible distinction to satisfy this heuristic. Preserve target-project authority, and document material departures from the chosen profile.
+
+For dashboards and dense workspaces, **color on edges, not fills** is a high-craft alternative to tinted panels: keep surfaces near-neutral and put hue on `1px` hairlines, active outlines, icons, data marks, and the primary button. If a soft tinted gradient inside a card reduces legibility, pull back the fill and strengthen the `1px` outline instead. Avoid outline inside outline: a nested tile inside a bordered panel takes a subtle inset surface fill with no second border. Assign chart series colors by semantic meaning (positive/brand, secondary measure, waiting/warning, competitor/high severity) rather than arbitrary rank, always paired with printed values and series names.
 
 When you find yourself with three or four colors all fighting for attention, pull back. One accent used confidently lands harder than three competing for the same screen.
 
@@ -237,6 +266,7 @@ Dark mode is not "invert everything." Real dark mode means:
 - **Reduce contrast on text.** White on black is too harsh. Use `#e5e5e5` or `oklch(92% 0 0)`.
 - **Soften shadows** — shadows are less visible on dark surfaces. Use longer, more diffuse shadows, or replace with subtle gradients.
 - **Invert elevation logic.** On light, higher elevation = more shadow. On dark, higher elevation = *lighter* surface.
+- **Declare `color-scheme: dark` on `<html>`** so native scrollbars, form controls, and browser autofill match the theme, and set explicit `background-color` and `color` on native `<select>` elements (especially for Windows dark mode).
 
 Test the dark variant on a real screen, not in a screenshot. Dark mode is where the gap between "screenshot looks fine" and "actually works" is widest.
 
@@ -289,7 +319,7 @@ When you reach for a gradient, ask first: would a solid color and stronger type 
 
 Gradients *do* work when:
 - They're the brand (Stripe, Instagram, etc.)
-- They serve a specific function (depth on a 3D button, a fade-out scroll mask)
+- They serve a specific function (depth on a 3D button, a fade-out scroll mask — use an **eased multi-stop gradient** along a smooth curve rather than two stops so fade edges do not show a hard band)
 - They're tonal — same hue, slight lightness shift — and serve to add subtle dimension
 
 Avoid: rainbow gradients, gradients across the full page, gradients on text (unless very deliberate), gradients as a substitute for hierarchy.

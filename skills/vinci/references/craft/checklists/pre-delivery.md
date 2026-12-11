@@ -45,11 +45,14 @@ All ten pass → ship.
 - [ ] Body 4.5:1, large 3:1, UI 3:1
 - [ ] Color never the sole indicator
 - [ ] No pure black on pure white
-- [ ] Dark mode lifts background, drops text
+- [ ] Dark mode lifts background, drops text, sets `color-scheme: dark`, and styles native `<select>` explicitly
 
 ### Content
 - [ ] No lorem, no placeholder text mistaken for design
-- [ ] Specific names/numbers/dates
+- [ ] Specific names/numbers/dates (no LLM default cast like Maya, Priya, Marcus, Acme, Northwind; locale-safe `Intl.*` plurals/dates)
+- [ ] Free of 2nd-gen visual/copy tells (virtue words, invented specifics, template eyebrows, `→` on every CTA, stale copyright year)
+- [ ] Visual-first screen density (graphics/charts/art carry the lead; no timid qualifiers, internal state/model leakage, or duplicated claims)
+- [ ] Detected art generators used for scenes/art while charts and UI stay real code; `Pending` never drawn as `0`; no stale "Example" chips on live data
 - [ ] No throat-clearing ("please," "kindly," "very," "just")
 - [ ] No marketing voice in product UI
 - [ ] No "click here," "learn more"
@@ -57,8 +60,10 @@ All ten pass → ship.
 ### States and edges
 - [ ] Empty / loading / error designed where relevant
 - [ ] All interactive elements: hover, focus, active, disabled
-- [ ] Long-content edge (200-char title)
-- [ ] Short-content edge (1-char name)
+- [ ] Long-content edge (200-char title, `min-w-0` on truncating flex children, `flex-shrink: 0` on avatars/icons)
+- [ ] Short-content edge (1-char name, count of 1 pluralization)
+- [ ] Mid-flight animation interruption works cleanly (`ease-out` transitions, `pointer-events: none` on closing overlays, no keyboard-shortcut animation)
+- [ ] Data-visual arrival runs once (~0.7-0.9s), theme art cross-fades cleanly, tab switches do not flash, and controls follow one consistent clickable grammar (no buried "More" menus or stray scrollbars)
 
 ### Decks (if applicable)
 - [ ] 24px+ body, one idea per slide
@@ -73,22 +78,23 @@ All ten pass → ship.
 - [ ] Tested with print preview, not just screen
 
 ### Accessibility
-- [ ] Visible focus rings on all interactive elements
+- [ ] Visible focus rings on all interactive elements (never covered by sticky headers; `scroll-margin-top` on anchors)
 - [ ] Keyboard navigation works fully
-- [ ] Semantic HTML (`<button>`, `<a>`, headings in order)
+- [ ] Semantic HTML (`<button>`, `<a>` preserving Cmd/middle-click, headings in order)
 - [ ] Touch targets ≥ 44px
 - [ ] `lang` set on `<html>`
 - [ ] Page works at 200% zoom without horizontal scroll
 
 ### Responsive
 - [ ] Tested 320 / 768 / 1024 / 1440 / 1920+
-- [ ] 16px+ body to prevent iOS zoom
-- [ ] Hover interactions have touch equivalents
+- [ ] 16px+ body and inputs on mobile (never `user-scalable=no`)
+- [ ] Hover gated behind `@media (hover: hover) and (pointer: fine)` with `:active` touch feedback
+- [ ] `100svh`/`100dvh`, `touch-action: manipulation`, `overscroll-behavior: contain`, and `env(safe-area-inset-*)` where needed
 
 ### Technical
 - [ ] Console clean
 - [ ] No broken images / links
-- [ ] All custom fonts loaded
+- [ ] All custom fonts loaded (no fallback to Times/system font) and viewport + full-page captures verified across states and themes
 - [ ] Loads fast on target devices
 
 ---

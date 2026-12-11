@@ -41,7 +41,7 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] UI components contrast at least 3:1
 - [ ] Color never the sole indicator of meaning
 - [ ] No pure black on pure white (use off-black on off-white)
-- [ ] Dark mode (if applicable) lifts background, drops text
+- [ ] Dark mode (if applicable) lifts background, drops text, sets `color-scheme: dark`, and styles native `<select>` surfaces explicitly
 - [ ] Gradients (if any) earn their place
 
 ---
@@ -53,8 +53,9 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] Every element shares an edge or center with another
 - [ ] Whitespace used intentionally
 - [ ] Hierarchy is unambiguous on first look
-- [ ] One focal element per major section
+- [ ] One focal element per major section, unless equally important tasks share the lead
 - [ ] Vertical rhythm consistent across the design
+- [ ] Flex children that truncate have `min-width: 0`; fixed avatars/icons have `flex-shrink: 0`
 
 ---
 
@@ -62,17 +63,24 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 
 - [ ] No lorem ipsum, no "Headline goes here"
 - [ ] Real copy or plausible placeholder
-- [ ] Specific names, numbers, dates (not all "John Smith, $1,234")
+- [ ] Specific names, numbers, dates (not "John Smith, $1,234" and not LLM default-cast names like Maya, Priya, Marcus, Acme, Northwind)
+- [ ] Locale-aware dates/numbers/plurals (`Intl.*`, absolute dates after 7 days, `translate="no"` on brand/code tokens)
+- [ ] Free of 2nd-gen AI copy tells (virtue words, invented specifics, hero-vs-microcopy mismatch, stale copyright year)
 - [ ] Voice and tone match the brand
 - [ ] No throat-clearing ("Please," "kindly," "very," "just")
 - [ ] No marketing copy in product UI
 - [ ] No "click here," "learn more," "coming soon"
 - [ ] Sentence case for most UI
 - [ ] All required content (logos, footers, mandated copy) present
+- [ ] Visual-first density: screens lead with graphics/charts/art from their own data where appropriate; no timid qualifiers, internal state/model leakage, or duplicated claims
 
 ---
 
-## Imagery and icons
+## Imagery, art, and data visuals
+
+- [ ] Detected art/image generators used for scenes/heroes/characters where helpful (never raster-generated charts or UI text)
+- [ ] Art frames without obstructing data; faces/focal points unobstructed across 1024px to 2400px; clean alpha cutouts; matched day/night pairs cross-fade on theme switch
+- [ ] All charts/infographics built in real code with printed values, semantic series colors, and measurement honesty (`Pending`/hatched never drawn as `0`; no stale "Example" chips on live data)
 
 - [ ] All icons from the same set
 - [ ] Icons sized consistently for context
@@ -99,7 +107,7 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 
 ## Interactivity (for prototypes)
 
-- [ ] State persists across refresh
+- [ ] State persists across refresh and stateful views (filters, tabs, pagination) sync to the URL
 - [ ] At least one full flow works end-to-end
 - [ ] Form validation actually validates
 - [ ] Form submission has loading, success, error states
@@ -112,10 +120,15 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 
 ## Motion (where applicable)
 
-- [ ] Easing appropriate for direction (ease-out for entering, ease-in for exiting)
-- [ ] Duration appropriate (most likely too slow — try halving)
+- [ ] Easing responsive (`ease-out` for UI entries and exits; `ease-in-out` for on-screen movement; no sluggish `ease-in` exits)
+- [ ] High-frequency and keyboard-initiated actions stay instant (no animation)
+- [ ] Interactive animations are interruptible mid-flight (CSS transitions/`@starting-style` or springs; closing overlays set `pointer-events: none`)
+- [ ] Data-visual arrival choreography plays once (~0.7-0.9s), never loops, causes zero layout shift, and settles instantly under reduced motion/print/PDF
+- [ ] Tab/view switches cross-fade smoothly without whole-page flash; working indicators run only during real activity; no auto-opening modals
+- [ ] Duration appropriate (UI under 300ms; drawers/modals/toasts up to 400-500ms)
+- [ ] No `transition: all` and no scaling from `scale(0)`
 - [ ] Motion explains a real state change
-- [ ] Animation choreographed (related elements feel related)
+- [ ] Animation choreographed (related elements feel related; popovers anchored to trigger)
 - [ ] `prefers-reduced-motion` respected
 - [ ] No motion for decoration
 
@@ -127,10 +140,9 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] Required fields marked
 - [ ] Touch targets at least 44px on mobile
 - [ ] Font-size at least 16px on mobile (prevents iOS zoom)
-- [ ] Autocomplete attributes set
-- [ ] Correct input types (`email`, `tel`, `number`)
+- [ ] Autocomplete, `inputmode`, `enterkeyhint`, and `spellcheck="false"` (on codes/emails/usernames) set; paste is never blocked
 - [ ] Validation timing makes sense (on blur or submit, not on every keystroke)
-- [ ] Error messages specific and actionable
+- [ ] Error messages specific and actionable; first invalid field receives focus on submit; failed saves preserve drafts
 - [ ] Submit has loading, disabled, success, error states
 - [ ] Form survives back navigation
 
@@ -139,9 +151,9 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 ## Accessibility
 
 - [ ] All text meets 4.5:1 contrast (body) / 3:1 (large)
-- [ ] All interactive elements have visible focus rings
+- [ ] All interactive elements have visible focus rings and are not obscured by sticky headers/footers (`scroll-margin-top` on anchors)
 - [ ] Whole page navigable by keyboard
-- [ ] Semantic HTML (`<button>`, `<a>`, `<input>`, headings in order)
+- [ ] Semantic HTML (`<button>`, `<a>` preserving Cmd/middle-click, `<input>`, headings in order)
 - [ ] Form inputs have associated labels
 - [ ] Icon-only buttons have `aria-label`
 - [ ] Errors programmatically linked to fields (`aria-describedby`)
@@ -163,9 +175,10 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] Tested at 1920px+ (large desktop)
 - [ ] No horizontal scroll at any width
 - [ ] Touch targets 44px+ on mobile
-- [ ] Body text 16px+ to avoid iOS zoom
-- [ ] Hover interactions have touch equivalents
-- [ ] Navigation adapts (drawer, bottom bar, sidebar) for size
+- [ ] Body and mobile input text 16px+ to avoid iOS zoom (never `user-scalable=no`)
+- [ ] Hover styles gated behind `@media (hover: hover) and (pointer: fine)` with `:active` touch feedback
+- [ ] `100svh` (heroes) / `100dvh` (app shells), `touch-action: manipulation`, `overscroll-behavior: contain` on overlays, and `env(safe-area-inset-*)` where needed
+- [ ] Navigation adapts (drawer, bottom bar, sidebar) for size; no primary areas buried in "More", no single-item dropdowns, no stray nav scrollbars, and consistent clickable-button grammar
 - [ ] Layout holds at 200% browser zoom
 
 ---
@@ -190,7 +203,7 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] Console clean (no errors, no warnings)
 - [ ] No broken images
 - [ ] No broken links
-- [ ] All custom fonts loaded
+- [ ] All custom fonts loaded (no fallback to Times/system font) and viewport + full-page captures verified across states and themes
 - [ ] Page loads in reasonable time
 - [ ] Works in the target browser(s)
 - [ ] Works at the target devices and sizes

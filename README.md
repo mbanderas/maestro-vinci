@@ -133,13 +133,14 @@ $vinci Give this website a stronger creative direction. Make it feel unmistakabl
 
 The public skill contains:
 
-- a portable Vinci runtime adapter and persona;
-- condensed design doctrine;
+- a portable Vinci runtime adapter and persona with automatic art/image-generation capability detection;
+- condensed design doctrine and operating method covering visual-first authoring, adaptive chromatic composition, 2nd-generation anti-tell discipline, and adversarial runtime checks;
 - the 20-chapter craft manual and two delivery checklists;
 - a flagship website workflow for high-fidelity art direction, signature interactions, and rendered quality checks;
-- visual quality and finish checks;
-- a safe visual-validation loop;
-- a metadata-only catalog of bounded public design observations, patterns, source URLs, risks, and do-not-copy rules.
+- a five-brief comparative design benchmark suite (`references/benchmarks.md`);
+- visual quality and finish checks plus a safe visual-validation loop;
+- optional zero-dependency local QA scripts (`scripts/copy-lint.mjs` and `scripts/page-check.mjs`, Node 22+ for headless Chromium CDP checks);
+- a metadata-only catalog of 37 positive public design references (plus 4 context-only entries), transferable patterns, motion choreography signatures (`references/catalog/motion-patterns.md`), source URLs, risks, and do-not-copy rules.
 
 The package excludes raw external images, training sources, audits, holdouts, private memory, meta-prompts, browser profiles, databases, logs, and private Git objects or history. The [export manifest](EXPORT_MANIFEST.json) records public release provenance, input hashes, transformations, and the exclusion boundary without disclosing a private source repository or commit identifier.
 

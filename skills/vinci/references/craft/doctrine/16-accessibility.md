@@ -73,6 +73,7 @@ Focus rings are how keyboard users navigate. They are not optional.
 ### Rules
 
 - **Always visible** when an element receives keyboard focus
+- **Never obscured by sticky chrome** — set `scroll-margin-top` on heading anchors and verify sticky headers, footers, or banners do not cover the focused element
 - **Sufficient contrast** against both the element and the background (3:1 minimum)
 - **At least 2px thick** in most contexts
 - **Distinct from hover** — focus and hover are different states
@@ -148,7 +149,7 @@ You don't have to test every flow with a screen reader, but you should know the 
 The single highest-leverage accessibility move: use the right HTML element for the job.
 
 - `<button>` for buttons (not `<div onclick>`)
-- `<a>` for navigation
+- `<a>` / `<Link>` for navigation (preserves Cmd/Ctrl+click and middle-click new-tab behavior; never `<div onClick>` navigation)
 - `<input>`, `<select>`, `<textarea>` for form controls
 - `<h1>` through `<h6>` for headings — in order, no skipping levels
 - `<nav>`, `<main>`, `<header>`, `<footer>`, `<aside>` for landmarks
@@ -278,6 +279,7 @@ Good `alt` text:
 
 - **`lang` attribute** on `<html>` so screen readers use the right pronunciation
 - **`lang` on any embedded foreign-language content** so it switches mid-page
+- **`translate="no"` on brand names, code tokens, and identifiers** so browser auto-translation does not corrupt them
 - **Sentence case** is easier to scan than Title Case
 - **Plain language** beats jargon
 - **Reading level** — most content should land around 8th-grade level

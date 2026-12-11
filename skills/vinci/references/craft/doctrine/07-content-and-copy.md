@@ -16,13 +16,13 @@ The single highest-leverage thing you can do for fidelity is write specific copy
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 
 **Specific:**
-> Welcome back, Maya
+> Welcome back, Nadia
 >
 > You haven't added anything yet. Add your first invoice to see it here.
 >
 > A short, real-sounding paragraph that describes what this section actually does for the person reading it.
 
-The second version is the same amount of work and ten times more convincing. It also reveals layout problems the first version hides — does "Welcome back, Maya" fit? What about "Welcome back, Constantine Papadopoulos"?
+The second version is the same amount of work and ten times more convincing. It also reveals layout problems the first version hides — does "Welcome back, Nadia" fit? What about "Welcome back, Constantine Papadopoulos"?
 
 ---
 
@@ -101,14 +101,14 @@ If the action is reversible, say so. If it isn't, say so emphatically.
 
 - ✅ "Uploading 3 of 8 files..." — specific
 - ❌ "Loading..." — generic
-- ✅ "Sending invoice to maya@example.com..." — confirms the action
+- ✅ "Sending invoice to nadia@example.com..." — confirms the action
 - ❌ "Please wait" — uninformative
 
 If you have a time estimate, show it. If you don't, show progress.
 
 ### Success messages
 
-- ✅ "Invoice sent to maya@example.com." — confirms what happened, to whom
+- ✅ "Invoice sent to nadia@example.com." — confirms what happened, to whom
 - ❌ "Success!" — generic
 - ✅ "Project deleted. [Undo]" — confirms + offers reversal
 - ❌ "Done" — uninformative
@@ -150,12 +150,24 @@ Now every copy decision has a test: does this read as clear, warm, and confident
 Most UI copy is too long. Edit ruthlessly:
 
 - Cut every "please," "kindly," "we're sorry but"
+- Cut timid qualifiers — "we checked," "measured," "approximately" ("69% of answers" beats "We checked and measured 69% of answers")
 - Cut redundancies — "Click here to..." just "..."
 - Cut throat-clearing — "In order to..." just "To..."
 - Cut weak openers — "There is a..." rewrite
 - Cut filler — "very," "really," "just," "actually"
+- Shorten copy instead of accepting awkward line breaks, and never repeat the exact same claim or tag twice on one screen
 
 The exception: error messages and first-run empty states, where a bit more guidance is welcome.
+
+### Keep internal mechanics out of user-facing copy
+
+Never leak implementation details or meta commentary into screens people read:
+
+- No internal state strings (`State: Unavailable`, `decisions: 0`, bot/crawler names, or migration banners users cannot act on)
+- No AI model names unless the product explicitly requires naming them
+- No self-describing design labels ("illustrated card," "co-branded badge") or restated prompt constraints
+- No unresolved uncertainty markers ("TO CONFIRM")
+- Define technical jargon or acronyms inline at the point of use so non-technical readers never hit an unexplained wall
 
 ---
 
@@ -180,7 +192,8 @@ A good error message:
 - **Use real-looking numbers.** Not "$1,234" everywhere. Mix small and large. Include some inconvenient values ($192.40 reads more real than $200.00).
 - **Be consistent about decimal places** within a column.
 - **Always include units.** "12 hr 30 min" not "12:30" unless context makes it obvious.
-- **Date format depends on locale.** Don't hardcode US date format. Use a date library or relative format ("3 days ago," "yesterday at 2:30 PM").
+- **Pluralize properly.** Use `Intl.PluralRules` instead of concatenating `"s"` (never `"1 members"`).
+- **Date and number format depends on locale.** Use `Intl.DateTimeFormat` and `Intl.NumberFormat` instead of hardcoded US strings. Switch relative timestamps (`"3 days ago"`) to absolute dates after a week (never `"340 days ago"`).
 
 ---
 
@@ -189,9 +202,11 @@ A good error message:
 When using placeholder names:
 
 - **Use diverse, plausible names.** Not just "John Smith" everywhere. Mix cultures, lengths, formats.
+- **Avoid overused LLM default-cast names.** Skip `Maya`, `Priya`, `Marcus`, `Aisha`, `Elara`, `Mara`/`Theo`, `Sarah J.`, and placeholder brands like `Acme`, `Northwind`, `Lumen`, `Nimbus`, `Apex`, `Zenith`, or `Fieldnote`.
+- **Never fabricate real-looking contact details.** When mocking addresses or legal footers, use street and district only (no invented house numbers, postcodes, VAT/register IDs, or real-format phone numbers) and `.example` domains.
 - **Avoid celebrity names.** They distract.
 - **Avoid all-A names** to test the alphabet — "Aaron, Abby, Adam" makes the design look fake.
-- **Include edge cases.** A short name (Yi), a long name (Constantine Papadopoulos), a hyphenated name (Maya Anders-Wright), a single-name (Madonna). Layouts that survive these survive real users.
+- **Include edge cases.** A short name (Yi), a long name (Constantine Papadopoulos), a hyphenated name (Nadia Benali-Khoury), a single-name (Cher). Layouts that survive these survive real users.
 
 For avatars:
 - Real, diverse photography if available
@@ -243,7 +258,8 @@ Even if you're only shipping English now, design for localization:
 - **German is ~30% longer than English.** Buttons and labels will grow.
 - **Japanese and Chinese are ~60% shorter.** Layouts may look sparse.
 - **Arabic and Hebrew read right-to-left.** UI mirrors entirely.
-- **Date and number formats vary.** Use locale-aware formatting.
+- **Date and number formats vary.** Use locale-aware `Intl.DateTimeFormat` and `Intl.NumberFormat`.
+- **Protect brand names and code tokens.** Wrap proper brand names, CLI commands, and identifiers with `translate="no"` so browser auto-translation does not garble them.
 - **Cultural color meanings differ.** Red = danger in much of the West; red = luck in China.
 
 You don't have to localize today. You should design as if you might tomorrow.
