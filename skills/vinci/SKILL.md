@@ -75,8 +75,8 @@ Block the artifact as ranked content before styling. Define or adopt named scale
 4. Apply role-based color and surfaces.
 5. Design component and collection states, including data visualizations in real code (never raster-generated charts or UI text).
 6. Recompose for required widths and modes.
-7. Add purposeful motion (snappy interruptible controls, one-shot data-visual arrival choreography, theme-art cross-fades) with reduced-motion behavior.
-8. Generate or integrate bespoke art when an art generator or project art library is available and strengthens the brief (scenes, heroes, editorial bands, day/night pairs, characters); if no generator is detected, still lead visually with code-driven charts, diagrams, icons, and photography, and deliver clean art slots with aspect-ratio specs and prompts.
+7. Add purposeful motion (snappy interruptible controls, one-shot data-visual arrival choreography, theme-art cross-fades, offscreen pausing for CSS/RAF loops, and opt-in real-time 3D via `craft/doctrine/21-realtime-3d-and-shaders.md` only when earned) with reduced-motion behavior.
+8. Generate or integrate bespoke art when an art generator or project art library is available and strengthens the brief (scenes, heroes, editorial bands, day/night pairs, characters, or registered 2.5D/ink-reveal layers via `craft/doctrine/20-living-illustrated-scenery.md`); if no generator is detected, still lead visually with code-driven charts, diagrams, icons, and photography, and deliver clean art slots with aspect-ratio specs and prompts.
 
 Stress zero, one, and many items; long labels; unbroken tokens; missing media; loading; error; empty; disabled; success; localization expansion; keyboard-only use; reduced motion; narrow phone; and 200 percent zoom. Do not invent claims, metrics, testimonials, certifications, customers, or capabilities.
 

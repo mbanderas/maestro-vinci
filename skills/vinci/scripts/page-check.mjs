@@ -208,10 +208,11 @@ async function launchChrome(browserPath, profileDir) {
   throw new Error(`Headless browser failed to start${detail ? `: ${detail}` : ""}`);
 }
 
-const buildAuditExpr = (targetWidth) => `(() => {
+const buildAuditExpr = (targetWidth, targetHeight) => `(() => {
   const vw = window.innerWidth;
   const targetVw = ${targetWidth};
   const vh = window.innerHeight;
+  const targetVh = ${targetHeight};
   const issues = [];
   const add = (level, rule, selector, detail) => issues.push({ level, rule, selector, detail });
   const sel = (el) => {
@@ -378,6 +379,40 @@ const buildAuditExpr = (targetWidth) => `(() => {
     add("FAIL", "webgl-cap", "canvas", canvases.length + " visible canvas elements exceed 4-context budget");
   }
 
+  // 10. Offscreen running infinite CSS animations (including ::before / ::after)
+  const offscreenAnimOwners = [];
+  for (const el of [...document.querySelectorAll("*")].slice(0, 800)) {
+    const baseCs = getComputedStyle(el);
+    if (baseCs.display === "none" || baseCs.visibility === "hidden") continue;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) continue;
+    const effectiveVw = Math.min(vw, targetVw);
+    const effectiveVh = Math.min(vh, targetVh);
+    const offscreen = r.bottom < -40 || r.top > effectiveVh + 40 || r.right < -40 || r.left > effectiveVw + 40;
+    if (!offscreen) continue;
+    for (const pseudo of [null, "::before", "::after"]) {
+      const cs = pseudo ? getComputedStyle(el, pseudo) : baseCs;
+      if (pseudo && (cs.content === "none" || cs.content === "normal")) continue;
+      if (
+        cs.animationName &&
+        cs.animationName !== "none" &&
+        cs.animationPlayState === "running" &&
+        cs.animationIterationCount.split(",").some((c) => c.trim() === "infinite")
+      ) {
+        offscreenAnimOwners.push(sel(el) + (pseudo || "") + " (" + cs.animationName + ")");
+      }
+    }
+  }
+  if (offscreenAnimOwners.length > 0) {
+    const sample = offscreenAnimOwners.slice(0, 4).join(", ");
+    add(
+      "WARN",
+      "offscreen-animation",
+      "document",
+      offscreenAnimOwners.length + " offscreen infinite CSS animation(s) still running: " + sample + "; pause via IntersectionObserver",
+    );
+  }
+
   return { vw, vh, scrollHeight: document.documentElement.scrollHeight, issues };
 })()`;
 
@@ -532,7 +567,7 @@ async function main() {
         for (const err of consoleErrors) record(width, "FAIL", "console-error", "console", err);
         for (const req of failedRequests) record(width, "FAIL", "failed-asset", "network", req);
 
-        const auditRes = await cdp.send("Runtime.evaluate", { expression: buildAuditExpr(width), returnByValue: true }, sessionId);
+        const auditRes = await cdp.send("Runtime.evaluate", { expression: buildAuditExpr(width, height), returnByValue: true }, sessionId);
         for (const issue of auditRes.result?.value?.issues ?? []) {
           record(width, issue.level, issue.rule, issue.selector, issue.detail);
         }

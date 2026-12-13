@@ -333,6 +333,7 @@ Frosted glass and translucent surfaces are popular but should be used sparingly:
 - Only when there's something **interesting** behind them (otherwise just use a solid)
 - Backdrop blur is expensive — avoid on long lists or large surfaces
 - Test on a busy background — translucency that "looks great on a gradient" often fails on real content
+- **Stepped progressive edge blur:** When an editorial header, floating navigation bar, or bottom viewport veil needs a soft depth fade instead of a hard backdrop-blur cut line, stack overlapping `pointer-events: none` slices with exponentially stepped `backdrop-filter: blur(...)` values (for example `0.5px`, `1px`, `2px`, `4px`, `8px`, `16px`, `32px`) gated by adjacent linear alpha masks (`mask-image` + `-webkit-mask-image`). Keep the veil narrow, place it below modals in `z-index`, and never apply it across dense scrolling lists.
 
 ---
 

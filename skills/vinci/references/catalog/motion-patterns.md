@@ -76,7 +76,14 @@ Never copy another brand's exact animation, asset, or interactive scene. Transfe
 - **Reduced motion and mobile:** Swap cleanly in `0ms` while keeping day/night contrast and unobstructed focal framing intact.
 - **Best for:** Editorial products, consumer apps, and illustrated dashboards supporting both light and dark modes.
 
-## 10. Anti-patterns confirmed in live captures (avoid)
+## 10. Persistent-world 3D chapters & layered-art scroll handoffs
+
+- **Mechanism:** Either one persistent WebGL world driven by a data-defined chapter ledger (camera, FOV, mobile framing override, fog, lighting) or registered 2D cutout layers whose transforms, brush-pass reveals, or 2.5D relighting respond deterministically to normalized scroll or pointer position.
+- **Timing and feel:** Purely progress-derived seeking (reversible in both directions, zero scroll-event spawning); stop one-shot reveal masks once settled and cancel off-screen `requestAnimationFrame` loops immediately.
+- **Reduced motion and mobile:** Hold a crisp static composition at native sharpness with accessible controls and explicit mobile framing; never disguise pre-rendered video as live 3D.
+- **Best for:** Flagship product showcases, spatial storytelling, architectural tours, and bespoke art-directed brand sites (see `craft/doctrine/20-living-illustrated-scenery.md` and `21-realtime-3d-and-shaders.md`).
+
+## 11. Anti-patterns confirmed in live captures (avoid)
 
 - **Blocking splash preloaders (`000 -> 100`):** Observed stalling first paint past 4.5s under software rendering on heavy studio sites (`lusion.co`, `obys.agency`, `locomotive.ca`). Commercial and product sites must ship a coherent, readable frame at first paint.
 - **Mid-blur hero intros:** Starting the hero headline blurred or invisible until JS runs makes slow or first-paint views look broken (`ouraring.com`, `pitch.com`).
