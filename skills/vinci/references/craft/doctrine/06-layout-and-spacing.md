@@ -230,6 +230,8 @@ A well-laid-out page tells the viewer **where to look first** without them havin
 
 Frame a product demonstration, chart, piece of evidence, or interaction around what it has to show. Choose its size, crop, caption, and surroundings so the point is readable as displayed, without cutting away context the viewer needs to judge it honestly.
 
+When a horizontal marquee, logo strip, scrollable rail, or inset media band needs soft dissolved edges rather than a hard rectangular clip, use CSS alpha masking with both standard and prefixed properties for Safari compatibility (`mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent); -webkit-mask-image: ...`), rather than laying opaque background-colored gradient boxes that break across theme or textured backdrops.
+
 ---
 
 ## Common layout patterns

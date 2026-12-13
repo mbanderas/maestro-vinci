@@ -88,6 +88,8 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
     p { font-size: 16px; line-height: 1.5; margin: 0 0 16px; text-wrap: pretty; }
     input { font-size: 16px; padding: 10px 12px; }
     button { min-height: 44px; min-width: 44px; padding: 10px 16px; }
+    @keyframes gentle-pulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+    .paused-offscreen { margin-top: 2200px; width: 24px; height: 24px; animation: gentle-pulse 2s ease-in-out infinite; animation-play-state: paused; }
   </style>
 </head>
 <body>
@@ -97,6 +99,7 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
     <label for="email">Work email</label>
     <input id="email" type="email" />
     <button type="button">Request spec sheet</button>
+    <div class="paused-offscreen" aria-hidden="true"></div>
   </main>
 </body>
 </html>`;
@@ -111,6 +114,7 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
     assert.equal(cleanRes.status, 0, cleanRes.stderr || cleanRes.stdout);
     const cleanOut = JSON.parse(cleanRes.stdout);
     assert.equal(cleanOut.failCount, 0);
+    assert.ok(!cleanOut.findings.some((f) => f.rule === "offscreen-animation"));
     assert.ok(existsSync(join(shotsDir, "viewport-1440.png")));
     assert.ok(existsSync(join(shotsDir, "viewport-390.png")));
 
@@ -125,6 +129,8 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
     .wide { width: 1600px; }
     h1 { width: 280px; font-size: 28px; }
     input { font-size: 12px; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .offscreen-spinner { margin-top: 2200px; width: 32px; height: 32px; animation: spin 1s linear infinite; }
   </style>
 </head>
 <body>
@@ -132,6 +138,7 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
     <h1>A heading specifically crafted to leave one tiny word on line two ok</h1>
     <input type="text" />
     <button type="button"></button>
+    <div class="offscreen-spinner" aria-hidden="true"></div>
   </div>
 </body>
 </html>`;
@@ -145,6 +152,7 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
     assert.equal(brokenRes.status, 1);
     const brokenOut = JSON.parse(brokenRes.stdout);
     const brokenRules = new Set(brokenOut.findings.filter((f) => f.level === "FAIL").map((f) => f.rule));
+    const brokenWarns = new Set(brokenOut.findings.filter((f) => f.level === "WARN").map((f) => f.rule));
     assert.ok(brokenRules.has("missing-lang"));
     assert.ok(brokenRules.has("zoom-disabled"));
     assert.ok(brokenRules.has("horizontal-overflow"));
@@ -153,6 +161,7 @@ test("page-check passes clean HTML and flags defects on broken HTML", { skip: !h
     assert.ok(brokenRules.has("ios-input-zoom"));
     assert.ok(brokenRules.has("unlabeled-control"));
     assert.ok(brokenRules.has("terminal-runt"));
+    assert.ok(brokenWarns.has("offscreen-animation"));
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

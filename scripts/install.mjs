@@ -201,6 +201,7 @@ async function verifySource() {
     "references/catalog/annotations.md",
     "references/craft/doctrine/19-checklist.md",
     "references/craft/doctrine/20-living-illustrated-scenery.md",
+    "references/craft/doctrine/21-realtime-3d-and-shaders.md",
   ];
   for (const file of required) {
     if (!(await exists(join(SOURCE_DIR, file)))) {

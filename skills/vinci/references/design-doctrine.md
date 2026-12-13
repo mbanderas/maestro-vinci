@@ -206,6 +206,16 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
   avoid whole-page flashes on view/tab switches (~120ms cross-fade), and show
   animated working/agent indicators only while real work is running.
 - One motion language across the design.
+- **Zero offscreen motion drain:** Pause offscreen CSS loops, marquees, and
+  pseudo-element glimmers via `IntersectionObserver` (`animation-play-state:
+  paused`, targeting `offscreenRunningCount: 0`), cancel offscreen canvas/WebGL
+  `requestAnimationFrame` loops, clamp `dt` after visibility pauses, and
+  dispose listeners, observers, tweens, and WebGL resources on unmount.
+- **Layered art & opt-in 3D (chapters 20-21):** When generated art or real-time
+  3D earns its place, register cutouts/ink/depth/normal/roughness layers to one
+  coordinate space (signed-difference 2.5D relighting, deterministic scroll
+  handoffs) or run one persistent WebGL renderer driven by a data scene ledger
+  with matched DPR/`EffectComposer` sizing and clean static fallbacks.
 - `prefers-reduced-motion: reduce` respected for every animation.
 - No motion for decoration.
 

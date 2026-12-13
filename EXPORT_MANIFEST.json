@@ -3,9 +3,9 @@
   "product": "Maestro: Vinci",
   "plugin": "maestro-vinci",
   "skill": "vinci",
-  "version": "1.5.0",
-  "exported_at": "2026-12-11",
-  "release_provenance_id": "maestro-vinci-1.5.0-2026-12-11",
+  "version": "1.6.0",
+  "exported_at": "2026-12-13",
+  "release_provenance_id": "maestro-vinci-1.6.0-2026-12-13",
   "source_state": "portable adaptation of the 2026-08-12 canonical export with distilled website guidance",
   "source_access": "private canonical training repository",
   "source_commit_disclosure": "Private source repository and commit identifiers are intentionally excluded from the public package.",
@@ -76,7 +76,7 @@
     },
     {
       "source": "references/external/reference-engine-2026-12-11/motion-patterns.md",
-      "sha256": "46a3696767ad967920d76b05c280a3ad3e0e3dee943768e2bd7494e45ea6b26f",
+      "sha256": "b1247c953a4d09319b5a5053a57d2000e029bd08f7644b164a1ac62f7f0db63d",
       "output": "skills/vinci/references/catalog/motion-patterns.md",
       "mode": "derived motion choreography patterns"
     }
@@ -98,11 +98,11 @@
       ["doctrine/02-asking-questions.md", "ecdb7a6874b7be5624eb2b39ccfff0f5bb2a393852fb6c7526188fce416163dd"],
       ["doctrine/03-hi-fi-design.md", "1f38305eb8fdfe6bccd349b1d0d61a8fb0b02a806692654f3e5c070242953951", "d4704c543abea3e073ba5b71c549d4cc183c8744d5756e138e427e4c50f76c41"],
       ["doctrine/04-typography.md", "764142f9744d6d77c25261b0ade78403ac128acbe9cb92682d36acc5f43db925"],
-      ["doctrine/05-color.md", "d23f9f720712c543f907edaf30aa89ba7e5137bd8a459089285c44f604811f99", "47601d10e21fac09aa7bcc9f6a6af81984460a1a51951d4f763e99d02a9906d5"],
-      ["doctrine/06-layout-and-spacing.md", "587d860d439a8da1238d1af35737e423822e4de2cb1513be94632a1de0ee59a6", "5f65ad7a8bfff2af1397a74c7211bd073e20867f0d8e8a1e35582bbf76f323b8"],
+      ["doctrine/05-color.md", "d23f9f720712c543f907edaf30aa89ba7e5137bd8a459089285c44f604811f99", "0b9cc6fc8d2c7d31f6950aff3096f3345969b7c091bbd57560c564423309325a"],
+      ["doctrine/06-layout-and-spacing.md", "587d860d439a8da1238d1af35737e423822e4de2cb1513be94632a1de0ee59a6", "d9b025c5578e5a0974ece3ec1a170d77226e8002b69d867c51eac63bb3d98555"],
       ["doctrine/07-content-and-copy.md", "b9349a299edf210db73780e900e91280f3fed454c62c9b66c979c7db558b7dee", "6855b63d508879c3376eb690d721e2db579054efb2b7a04b8ba68770b2388295"],
       ["doctrine/08-imagery-and-icons.md", "fe999735794eceeaef30afdfa219242c57209b69f28e21942aeb8353695dd7ce", "af8a01115f38e38024d5b3c8be66952a126375f485b7d8c4551c1cd734c3a7df"],
-      ["doctrine/09-motion-and-animation.md", "a905c16c0fe474a0ad11e3d7a7b4889313efd1756b5654adef899e354f748913", "751963b1d382854e8997d019d56a24c5072cca3ffefe66ffcde61d3039d039cc"],
+      ["doctrine/09-motion-and-animation.md", "a905c16c0fe474a0ad11e3d7a7b4889313efd1756b5654adef899e354f748913", "ff9e45fac7fec34786bfd72d779eb02d6973bec0319ae36ece8e02e9bd28d849"],
       ["doctrine/10-interactive-prototypes.md", "53c4cb669b56d4431a7bf0f22e55bd6394d328a4b936983ca480c2918ee8b8af", "9f309df1310e1e7a4a24a5982e89328a7a5a1921da5ee4e46eabdb2f71b7c7ad"],
       ["doctrine/11-state-and-data.md", "a326016e38055bcb515ce432d1d099ef85296986d2bf9239bbce81beddcb965f", "619f2e091ccdc5386620f69e2770de926173ae6a2cd5ba834454a379e94693a0"],
       ["doctrine/12-forms-and-inputs.md", "4784bf797eaf7f63d2a6e140d6fd218b12c255ea44400db0edbd3cb0dedd04c5", "8cf5fc61edb32bac341ef855b950e69845fc104c4002042985e546de6c417a76"],
@@ -113,7 +113,7 @@
       ["doctrine/17-responsive-design.md", "43281b60a3fc2d8e87007877de924b5b729ab1bb53c71afa3debcc6fe6875eef", "43dd395f5155441960790a54e92991974d0bd4863c64af15bd27a555930eef08"],
       ["doctrine/18-common-pitfalls.md", "d6de0bcd819d5ffd8a773938cef79d6fc4da0aa462f398800ceabd71f37b053f", "d3d0e27ebabb87b19b60bc746b0f00b0cc143df2437868a24c7a7a33d7de7808"],
       ["doctrine/19-checklist.md", "720610756ceb48bee9cf6a81144ed5938cfd4a1625a9a266ea1454dbb4fbf703", "51e312c9c1569686b2b7f27c9a95dc66e5d2cc62e52e9b48c73d13bd76618bbf"],
-      ["doctrine/README.md", "da948e2623b19f8e47e0a52147deb85ee79553be9c8eaabe9dc3bfdea3e64e85", "8fb6aa3dca6addcedac26b3b093544f8b489903d176ddd7666b6d66eeec9da44"],
+      ["doctrine/README.md", "da948e2623b19f8e47e0a52147deb85ee79553be9c8eaabe9dc3bfdea3e64e85", "81679d7a5f62a96b4ece4ad5b2af48aec4961735db8ee683947c3739655c36f6"],
       ["checklists/pitfalls.md", "c2b5ff016608d3260977fb7ee4b2bccd6fea7fa8e694538eadac0d7feaf40f16", "90025b2d089352d91feceed52edd2d6b6889653205983812fdc4954aa4303587"],
       ["checklists/pre-delivery.md", "ef0620d021a3f60a3bcc4a79a6958efe3c0969055d4dff1abdff883baacb3592", "39eedddd9700f584d6ec7d2002c3adc91a50a8b56fd70aed0139c183795ec1b3"]
     ]
@@ -125,6 +125,7 @@
       "skills/vinci/references/benchmarks.md",
       "skills/vinci/references/flagship-websites.md",
       "skills/vinci/references/craft/doctrine/20-living-illustrated-scenery.md",
+      "skills/vinci/references/craft/doctrine/21-realtime-3d-and-shaders.md",
       "skills/vinci/scripts/copy-lint.mjs",
       "skills/vinci/scripts/page-check.mjs"
     ]

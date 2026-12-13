@@ -17,7 +17,7 @@ If no safe render path is available, record `not-run` with the exact reason. Do 
 - For a local artifact, use the target repository's existing render or preview tooling. Bind preview servers to localhost.
 - When Node 22+ is available, run Vinci's bundled zero-dependency, layout-agnostic verifiers before manual inspection:
   - `node scripts/copy-lint.mjs <file-or-dir> [--waivers .vinci/waivers.json]` catches chatbot residue, placeholder copy, vague CTAs, default-cast names, internal state leakage, stale copyright years, and 1st/2nd-generation copy tells in under a second.
-  - `node scripts/page-check.mjs <file.html|url> [--root <dir>] [--widths 1440,1024,390] [--shots <dir>]` launches an isolated local headless Chromium over CDP against localhost HTTP (never `file://`) to verify console/asset health, horizontal overflow, Times font fallback, single-word terminal runts, broken/upscaled/stuck visuals, basic accessibility, throttled cold-cache CLS, and long compound-word stress while saving viewport captures.
+  - `node scripts/page-check.mjs <file.html|url> [--root <dir>] [--widths 1440,1024,390] [--shots <dir>]` launches an isolated local headless Chromium over CDP against localhost HTTP (never `file://`) to verify console/asset health, horizontal overflow, Times font fallback, single-word terminal runts, broken/upscaled/stuck visuals, offscreen running animations, basic accessibility, throttled cold-cache CLS, and long compound-word stress while saving viewport captures.
 - For a live or authenticated surface, use an available browser-control tool that preserves the user's existing session and stays inside the named origin.
 - For decks and paginated documents, render every slide or page to an inspectable image.
 - Do not navigate to an unrequested external endpoint during validation.
@@ -35,7 +35,9 @@ Use:
 - tight crops for text, controls, or regions that need exact inspection;
 - one image per slide or document page;
 - new filenames after every repair cycle to avoid stale evidence;
-- pixel-identical before/after captures in both themes after speed optimizations to confirm performance work did not visibly degrade artwork or strip intentional transitions.
+- pixel-identical before/after captures in both themes after speed optimizations to confirm performance work did not visibly degrade artwork or strip intentional transitions;
+- start, key interaction moment, and settled outcome captures under identical viewport and framing for stateful UI, motion, or multi-pass repairs (share concise captioned evidence with honest headless-vs-device labels rather than describing unseen renders);
+- sequential headless browser captures (never race parallel headless Chromium launches on one machine) with extra settle time (`3-5s`) on WebGL/3D scenes so models, fonts, and textures finish decoding before screenshotting.
 
 Inspect every capture. Sampling is not a complete pass. Put rendered screenshots in front of the reviewer rather than Markdown descriptions of layout.
 
@@ -68,6 +70,7 @@ Happy-path, warm-cache, single-click captures miss the bugs real users hit. For 
 
 - **Mid-flight interruption:** open and reverse every menu, dialog, drawer, accordion, and tab at roughly 30% and 70% of its duration, rapid-toggle five times in a second, press Escape halfway, and click behind a closing overlay. Confirm nothing jumps, restarts from zero, ignores clicks (`isAnimating` guards or `AnimatePresence mode="wait"`), leaves stale timeouts running, or blocks background clicks while fading out (closing overlays need `pointer-events: none`).
 - **Throttled cold-cache layout shift (load and post-interaction):** test a phone width (`390px`) and desktop width (`1440px`) with cache disabled, Slow 4G network throttling, and mobile CPU throttling, observing buffered `layout-shift` entries. Check both initial load (fonts, images, async data) and post-interaction shifts (validation errors pushing submit buttons, `"Copied!"` resizing a button, banners shifting rows, unaligned counts widening from `9` to `10`). Fix the root geometry; never mask a shift behind a fade or `min-height: 100vh`.
+- **Offscreen motion and leak check:** verify offscreen CSS animations, marquees, skeletons, and pseudo-element glimmers are paused outside the viewport (`offscreenRunningCount: 0`), offscreen canvas/WebGL RAF loops stop ticking, and repeated route/state toggles return canvas and DOM counts to baseline.
 - **Worst-case data boundary:** inspect schema, API, or column limits and feed one realistic multi-failure dataset (long compound names, unbreakable emails, 1-char names, missing optional fields, counts of `0`, `1`, and `1,000+` items) through the real data boundary (for example, a dev-only `?data=worst` fixture toggle), never by hand-editing CSS. Inspect at the component's real container width, `320px`, `200%` zoom, dark mode, and RTL if supported; check specifically for squished avatars/icons missing `flex-shrink: 0` and flex children missing `min-w-0`.
 
 **Real-hardware boundary:** Chrome device emulation cannot reproduce sticky touch hover, 300ms tap delay, rubber-banding, safe-area insets, or mobile keyboards. Distinguish mobile fixes verified in code from behavior verified on a physical phone, and record unverified hardware checks in `residuals[]`.

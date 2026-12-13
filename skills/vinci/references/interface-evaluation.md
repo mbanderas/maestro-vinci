@@ -70,6 +70,14 @@ Any one rejects the interface regardless of total score:
 
 Additionally require zero automatic rejections and no category below half its available weight. A numeric pass with missing evidence is `not-run`, not acceptable.
 
+## Independent blind-critic pass and score-to-target loops
+
+When runtime subagents or independent review capacity is available for high-bar work or when the user sets an explicit quality target (for example, "get every screen above 85"):
+
+1. **Isolate the judge:** Pass only the rubric, benchmark context, and actual rendered evidence (screenshots, recordings, measurements) to a fresh independent reviewer with no builder chat history.
+2. **Score without rounding up:** Require per-category anchors, exact evidence citations, the **single biggest fault costing points** on each surface with a concrete fix, and an explicit list of anything unjudgeable from the evidence.
+3. **Iterate lowest-first:** Repair the lowest-scoring surface and the criterion costing the most points first, capture fresh evidence under identical framing, and re-score until every targeted surface clears the bar or the explicit iteration cap is hit. Lock repeatable rules into `scripts/copy-lint.mjs`, `scripts/page-check.mjs`, or project tests so fixed defects cannot regress.
+
 ## Anti-slop interpretation
 
 Distinctiveness is not decoration count. Score it from one repeated, brief-derived decision that helps the task. Penalize framework-default composition, generic centered hero plus equal cards, arbitrary gradients, stretched decorative pills, unearned fixed-height stages, card soup, colored-stripe KPI boxes, tinted-panel AI dashboards, glossy 3D orb/neon art, decorative accent repetition, text-heavy walls lacking charts/diagrams/infographics where visual synthesis belongs, primary areas buried inside "More" menus, inconsistent controls that do not read as buttons, focal points that compete without representing equally important tasks, decorative dashboards, fake proof, interchangeable copy, and motion without a job. Do not penalize a conventional pattern that is correct for a high-frequency product task.

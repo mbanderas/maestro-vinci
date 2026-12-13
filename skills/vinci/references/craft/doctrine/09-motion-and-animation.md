@@ -317,6 +317,14 @@ Motion that drops frames feels broken. Key rules:
 5. **Know main-thread caveats under load:** CSS animations on `transform`/`opacity` stay on the compositor even while the page loads scripts. In `motion` (Framer Motion) versions before `14.2`, shorthand props (`x`, `y`, `scale`) run on the main thread; upgrade to `14.2+` or animate a full `transform` string. Layout animations (`layout`, `layoutId`) always run on the main thread.
 6. **Add `will-change: transform` only when you observe a 1px shift** at animation start; do not sprinkle it preemptively on every element.
 
+### Offscreen pausing and long-session leak hardening
+
+Motion that stays running outside the viewport burns CPU/GPU silently and slows long sessions. Aim for `offscreenRunningCount: 0`:
+
+- **Pause offscreen CSS motion:** Use an `IntersectionObserver` to toggle an offscreen class (such as `is-offscreen`) on sections, cards, and ticker tracks, pausing loops (`animation-play-state: paused`) on animated descendants, marquees, and skeleton `::before` / `::after` glimmers when outside the viewport, and resuming cleanly on re-entry.
+- **Gate canvas, WebGL, and physics loops:** Cancel `requestAnimationFrame` when a canvas leaves view or the tab hides (`document.visibilitychange`), resume on re-entry, and clamp frame delta-time (`dt`) after visibility pauses so delayed ticks never cause giant simulation jumps.
+- **Clean up every long-lived handle on unmount:** Clear timeouts/intervals, cancel RAF before unmount or loop restart, disconnect `IntersectionObserver`/`ResizeObserver`/`MutationObserver`, remove `window`/`document` listeners with the exact handler reference, kill GSAP tweens/timelines (including shader-uniform targets), pause detached media, guard async loaders with an `isDisposed` flag, and call `.dispose()` on Three.js/WebGL geometries, materials, textures, render targets, and renderers.
+
 For an accordion or expanding element, animate `transform: scaleY()` and counter-scale children, or use the `height: auto` workaround with FLIP techniques, rather than animating raw `height`.
 
 For shadows that grow on hover, layer two shadows and animate opacity between them, rather than animating shadow blur radius.
