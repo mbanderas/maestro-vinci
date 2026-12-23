@@ -36,13 +36,14 @@ All ten pass → ship.
 
 ### Typography
 - [ ] Body 45-75 chars per line (measure)
-- [ ] `text-wrap: pretty` on prose, `text-wrap: balance` on headlines
+- [ ] `text-wrap: pretty` on prose, list items, labels, and captions; `text-wrap: balance` on headlines
+- [ ] Reading text 14px or more
 - [ ] Tabular numerals on numeric columns
 - [ ] Smart quotes/em dashes/ellipses
 - [ ] No fake bolds (no synthesized weights)
 
 ### Color
-- [ ] Body 4.5:1, large 3:1, UI 3:1
+- [ ] Body 4.5:1, large 3:1, field edges and data marks 3:1
 - [ ] Color never the sole indicator
 - [ ] No pure black on pure white
 - [ ] Dark mode lifts background, drops text, sets `color-scheme: dark`, and styles native `<select>` explicitly
@@ -53,6 +54,10 @@ All ten pass → ship.
 - [ ] Free of 2nd-gen visual/copy tells (virtue words, invented specifics, template eyebrows, `→` on every CTA, stale copyright year)
 - [ ] Visual-first screen density (graphics/charts/art carry the lead; no timid qualifiers, internal state/model leakage, or duplicated claims)
 - [ ] Detected art generators used for scenes/art while charts and UI stay real code; `Pending` never drawn as `0`; no stale "Example" chips on live data
+- [ ] Deletion pass done: no sentence, sublabel, badge, count, or border the user can act without, and no required fact lost
+- [ ] No review controls in the delivered page
+- [ ] Each graphic replaces prose instead of repeating it; isolated chart readings are marked
+- [ ] One term per concept on every surface
 - [ ] No throat-clearing ("please," "kindly," "very," "just")
 - [ ] No marketing voice in product UI
 - [ ] No "click here," "learn more"
@@ -60,6 +65,8 @@ All ten pass → ship.
 ### States and edges
 - [ ] Empty / loading / error designed where relevant
 - [ ] All interactive elements: hover, focus, active, disabled
+- [ ] One skeleton matching the final layout; no empty-state flash; hover and selection move nothing
+- [ ] Clickable rows look clickable at rest; long lists are capped
 - [ ] Long-content edge (200-char title, `min-w-0` on truncating flex children, `flex-shrink: 0` on avatars/icons)
 - [ ] Short-content edge (1-char name, count of 1 pluralization)
 - [ ] Mid-flight animation interruption works cleanly (`ease-out` transitions, `pointer-events: none` on closing overlays, no keyboard-shortcut animation)

@@ -2,10 +2,12 @@
 /**
  * Maestro: Vinci page-check.mjs
  * Zero-dependency, layout-agnostic headless Chromium visual, accessibility,
- * terminal-runt, throttled-CLS, and engineering checker over CDP.
+ * terminal-runt, contrast, throttled-CLS, and engineering checker over CDP.
  *
- * Never imposes a palette, layout, or house style. Enforces only objective
- * rendering, geometry, accessibility, and performance defects.
+ * Never imposes a palette, layout, or house style. FAIL is reserved for objective
+ * rendering, geometry, accessibility, and performance defects. WARN also flags
+ * common template tells (eyebrows, accent stripes, text walls), off-center badge
+ * glyphs, faint chart marks, and small text for review.
  *
  * Usage:
  *   node skills/vinci/scripts/page-check.mjs <file.html | http://localhost:...>
@@ -24,6 +26,8 @@ import net from "node:net";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { LEGIBILITY_SOURCE } from "./page-legibility.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -208,6 +212,88 @@ async function launchChrome(browserPath, profileDir) {
   throw new Error(`Headless browser failed to start${detail ? `: ${detail}` : ""}`);
 }
 
+// Runs inside the audit expression below, after LEGIBILITY_SOURCE, and reuses its helpers.
+const TEMPLATE_TELLS_SOURCE = String.raw`
+  const sample = (els) => els.slice(0, 4).map(sel).join(", ") + (els.length > 4 ? ", ..." : "");
+
+  // 11. All-caps eyebrows above headings (one can be deliberate; repetition is the tell)
+  const isAllCaps = (el) => {
+    const text = (el.innerText || "").trim();
+    const letters = text.replace(/[^\p{L}]/gu, "");
+    if (text.length > 48 || letters.length < 2) return false;
+    if (letters !== letters.toUpperCase() || letters === letters.toLowerCase()) return false;
+    const transformed = [el, ...el.querySelectorAll("*")].some((n) => getComputedStyle(n).textTransform === "uppercase");
+    return transformed || letters.length > 4;
+  };
+  const eyebrowOf = (heading) => {
+    const prev = heading.previousElementSibling;
+    if (!prev || !visible(prev) || /^(?:H[1-6]|IMG|NAV|BUTTON|TABLE|UL|OL)$/.test(prev.tagName)) return null;
+    const smaller = parseFloat(getComputedStyle(prev).fontSize) < parseFloat(getComputedStyle(heading).fontSize);
+    return smaller && isAllCaps(prev) ? prev : null;
+  };
+  const eyebrows = [...document.querySelectorAll("h1, h2, h3")].filter(visible).map(eyebrowOf).filter(Boolean);
+  if (eyebrows.length >= 2) {
+    add("WARN", "caps-eyebrow", "document", eyebrows.length + " headings sit under an all-caps eyebrow (" + sample(eyebrows) + "); cut the ones that add no information");
+  }
+
+  // 12. Colored left-edge accent stripes on cards and callouts
+  const isColored = (color) => {
+    const [r, g, b, a] = rgba(color);
+    return a > 0.16 && Math.max(r, g, b) - Math.min(r, g, b) >= 32;
+  };
+  const px = (value) => parseFloat(value) || 0;
+  const isStripeWidth = (value) => px(value) >= 2 && px(value) <= 12;
+  const hasLeftStripe = (el, rect) => {
+    const cs = getComputedStyle(el);
+    const others = Math.max(px(cs.borderTopWidth), px(cs.borderRightWidth), px(cs.borderBottomWidth));
+    if (isStripeWidth(cs.borderLeftWidth) && others < px(cs.borderLeftWidth) && isColored(cs.borderLeftColor)) return true;
+    const inset = cs.boxShadow.match(/^(.+?) ([\d.]+)px 0px 0px 0px inset$/);
+    if (inset && isStripeWidth(inset[2]) && isColored(inset[1])) return true;
+    return ["::before", "::after"].some((pseudo) => {
+      const ps = getComputedStyle(el, pseudo);
+      return ps.content !== "none" && ps.content !== "normal" && ps.position === "absolute" && ps.left === "0px" &&
+        isStripeWidth(ps.width) && px(ps.height) >= rect.height * 0.8 && isColored(ps.backgroundColor);
+    });
+  };
+  const STRIPE_EXEMPT = "nav, pre, code, blockquote, [role='tablist'], [role='tree'], [role='menu'], [role='listbox'], [aria-current], [aria-selected]";
+  const stripes = [...document.querySelectorAll("body *")].slice(0, 3000).filter((el) => {
+    const rect = el.getBoundingClientRect();
+    return rect.width >= 120 && rect.height >= 32 && !el.closest(STRIPE_EXEMPT) && visible(el) && hasLeftStripe(el, rect);
+  });
+  if (stripes.length > 0) {
+    add("WARN", "left-accent-stripe", "document", stripes.length + " element(s) use a colored left edge as an accent (" + sample(stripes) + "); use spacing, a full hairline, or an icon with a label");
+  }
+
+  // 13. Prototype controls left in the delivered page
+  const REVIEW_CONTROLS = /\b(?:preview states?|state preview|(?:demo|prototype|review) (?:states?|controls?)|not shown to (?:users?|customers?|visitors?|members?|residents?|patients?|guests?|readers?)|simulate (?:an? )?(?:error|failure|loading|offline|empty)(?: state)?)\b/i;
+  const reviewControl = document.body.innerText.match(REVIEW_CONTROLS);
+  if (reviewControl) {
+    add("FAIL", "review-controls", "document", "Prototype control visible in the page (\"" + reviewControl[0] + "\"); reach states through real use, a URL hash, or a separate file");
+  }
+
+  // 14. Text walls: long prose sections with no graphic, table, or form.
+  // Long-form reading belongs in <article>, which is exempt.
+  const VISUALS = "img, picture, video, canvas, table, form, figure, meter, progress, iframe, object, [role='img'], [data-visual]";
+  const PROSE = "p, li, dd, dt, blockquote";
+  const hasVisual = (root) =>
+    [...root.querySelectorAll(VISUALS)].some(visible) ||
+    [...root.querySelectorAll("svg")].some((svg) => visible(svg) && svg.getBoundingClientRect().width >= 64);
+  const proseWords = (root) => [...root.querySelectorAll(PROSE)]
+    .filter((el) => visible(el) && !el.querySelector(PROSE) && !el.closest("nav, footer, pre, dialog"))
+    .map((el) => ((el.innerText || "").match(/\S+/g) || []).length)
+    .filter((count) => count >= 12) // shorter blocks are scannable list items, not prose
+    .reduce((sum, count) => sum + count, 0);
+  const leafSections = [...document.querySelectorAll("section")].filter((s) => !s.querySelector("section"));
+  const regions = leafSections.length > 0 ? leafSections : [document.querySelector("main") || document.body];
+  for (const region of regions) {
+    if (!visible(region) || region.closest("article") || region.querySelector("article") || hasVisual(region)) continue;
+    const words = proseWords(region);
+    if (words >= 150) {
+      add("WARN", "text-wall", sel(region), words + " words of prose with no graphic, table, or form; cut it, or show it as a chart, diagram, or annotated picture");
+    }
+  }
+`;
+
 const buildAuditExpr = (targetWidth, targetHeight) => `(() => {
   const vw = window.innerWidth;
   const targetVw = ${targetWidth};
@@ -317,50 +403,8 @@ const buildAuditExpr = (targetWidth, targetHeight) => `(() => {
     }
   }
 
-  // 7. Single-word terminal runt check on rendered multi-line headings and paragraphs
-  for (const block of document.querySelectorAll("h1, h2, h3, p")) {
-    if (!visible(block)) continue;
-    const text = (block.innerText || "").trim();
-    if (!text || text.split(/\\s+/).length < 4) continue;
-    const blockRect = block.getBoundingClientRect();
-    if (blockRect.width < 120) continue;
-    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-    const words = [];
-    let node;
-    while ((node = walker.nextNode())) {
-      const val = node.nodeValue || "";
-      const re = /\\S+/g;
-      let m;
-      while ((m = re.exec(val))) {
-        const range = document.createRange();
-        range.setStart(node, m.index);
-        range.setEnd(node, m.index + m[0].length);
-        const rect = range.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
-          words.push({ token: m[0], top: Math.round(rect.top / 4) * 4, width: rect.width });
-        }
-      }
-    }
-    if (words.length < 4) continue;
-    const lines = [];
-    for (const w of words) {
-      const last = lines[lines.length - 1];
-      if (!last || Math.abs(last.top - w.top) > 6) lines.push({ top: w.top, words: [w] });
-      else last.words.push(w);
-    }
-    if (lines.length >= 2) {
-      const lastLine = lines[lines.length - 1];
-      if (lastLine.words.length === 1) {
-        const lone = lastLine.words[0];
-        const normalized = lone.token.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "");
-        const ratio = lone.width / blockRect.width;
-        if (normalized.length < 12 || ratio < 0.35) {
-          add("FAIL", "terminal-runt", sel(block), 'Single-word short terminal line "' + lone.token + '" (' + normalized.length + " chars, " + Math.round(ratio * 100) + "% measure)");
-        }
-      }
-    }
-  }
-
+  // 7. Legibility: short last lines, contrast, field edges, faint marks, small text
+${LEGIBILITY_SOURCE}
   // 8. Text touching bordered/filled container edges & transition: all check
   let transitionAllCount = 0;
   for (const el of [...document.querySelectorAll("*")].slice(0, 800)) {
@@ -413,8 +457,24 @@ const buildAuditExpr = (targetWidth, targetHeight) => `(() => {
     );
   }
 
+${TEMPLATE_TELLS_SOURCE}
   return { vw, vh, scrollHeight: document.documentElement.scrollHeight, issues };
 })()`;
+
+const CONTRAST_RULES = new Set(["text-contrast", "field-contrast", "faint-marks"]);
+
+async function runAudit(cdp, sessionId, width, height) {
+  const res = await cdp.send("Runtime.evaluate", { expression: buildAuditExpr(width, height), returnByValue: true }, sessionId);
+  if (res.exceptionDetails) {
+    const reason = res.exceptionDetails.exception?.description || res.exceptionDetails.text;
+    throw new Error(`page audit did not complete at ${width}px: ${reason}`);
+  }
+  return res.result?.value?.issues ?? [];
+}
+
+async function setColorScheme(cdp, sessionId, value) {
+  await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value }] }, sessionId);
+}
 
 const CLS_OBSERVER_INIT = `(() => {
   window.__vinciCls = { total: 0, entries: [] };
@@ -547,6 +607,7 @@ async function main() {
           width, height, deviceScaleFactor: isMobile ? 2 : 1, mobile: isMobile,
         }, sessionId);
         await cdp.send("Page.addScriptToEvaluateOnNewDocument", { source: CLS_OBSERVER_INIT }, sessionId);
+        await setColorScheme(cdp, sessionId, "light");
 
         if (opts.checkCls) {
           await cdp.send("Network.setCacheDisabled", { cacheDisabled: true }, sessionId);
@@ -567,10 +628,8 @@ async function main() {
         for (const err of consoleErrors) record(width, "FAIL", "console-error", "console", err);
         for (const req of failedRequests) record(width, "FAIL", "failed-asset", "network", req);
 
-        const auditRes = await cdp.send("Runtime.evaluate", { expression: buildAuditExpr(width, height), returnByValue: true }, sessionId);
-        for (const issue of auditRes.result?.value?.issues ?? []) {
-          record(width, issue.level, issue.rule, issue.selector, issue.detail);
-        }
+        const lightIssues = await runAudit(cdp, sessionId, width, height);
+        for (const issue of lightIssues) record(width, issue.level, issue.rule, issue.selector, issue.detail);
 
         if (opts.checkCls) {
           const clsRes = await cdp.send("Runtime.evaluate", { expression: "window.__vinciCls", returnByValue: true }, sessionId);
@@ -586,6 +645,16 @@ async function main() {
           const shot = await cdp.send("Page.captureScreenshot", { format: "png" }, sessionId);
           await writeFile(join(resolve(opts.shots), `viewport-${width}.png`), Buffer.from(shot.data, "base64"));
         }
+
+        // A page that follows the system theme has a second set of colors to measure
+        await setColorScheme(cdp, sessionId, "dark");
+        await sleep(500);
+        const seen = new Set(lightIssues.map((i) => i.rule + i.selector + i.detail));
+        for (const issue of await runAudit(cdp, sessionId, width, height)) {
+          if (!CONTRAST_RULES.has(issue.rule) || seen.has(issue.rule + issue.selector + issue.detail)) continue;
+          record(width, issue.level, issue.rule, issue.selector, `${issue.detail} (dark theme)`);
+        }
+        await setColorScheme(cdp, sessionId, "light");
 
         if (opts.checkStress && (width === 1440 || width === 390)) {
           const stressRes = await cdp.send("Runtime.evaluate", {

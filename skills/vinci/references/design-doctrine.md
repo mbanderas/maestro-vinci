@@ -91,7 +91,9 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
   unless the brand calls for it and you can state why.
 - Define a scale (ratio 1.125 / 1.2 / 1.25 / 1.333 / 1.5). Never one-off sizes.
 - Body measure 45-75 chars per line.
-- `text-wrap: pretty` on prose; `text-wrap: balance` on headlines.
+- `text-wrap: pretty` on prose, list items, labels, and captions;
+  `text-wrap: balance` on headlines.
+- Reading text is 14px or more. Keep 12-13px for axis ticks and brief metadata.
 - Reject any multi-line text block whose final rendered line contains one short
   word. The narrow long-word exception requires measured comparative impact;
   intent alone is not evidence. See `design-operations.md`.
@@ -103,7 +105,7 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
 - 2-3 weights max. No fake bolds.
 
 ### Color (chapter 05)
-- Body text contrast >= 4.5:1; large text and UI >= 3:1.
+- Body text contrast >= 4.5:1; large text, field edges, and data marks >= 3:1.
 - No pure black on pure white; off-black on off-white.
 - Color never the sole indicator of meaning (pair with icon, text, position).
 - One primary, used like punctuation.
@@ -136,12 +138,21 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
 - Hierarchy unambiguous on first look (size > contrast > position).
 - One focal element per major section, unless equally important tasks share the lead.
 - Whitespace is a tool, not a leftover.
+- Controls sit beside what they change. Hover, selected, and loading states move
+  nothing; never change font weight on selection.
+- Clickable rows open from the whole row and look clickable at rest. Cap long
+  lists and say what remains.
 - Optical alignment over mathematical alignment when they disagree.
 
 ### Content & copy (chapter 07)
 - Show, do not tell: lead screens with graphics drawn from real data or subject
   matter, and trim prose until the layout breathes. Cut walls of text where a
   chart, infographic, icon-backed layout, or diagram communicates faster.
+- Delete before you shorten: cut every sentence, sublabel, badge, and count the
+  user can act without. Every fact, instruction, limit, and consequence in the
+  brief stays readable on the page.
+- One term per concept on every surface. Helper text only where the label cannot
+  do the job.
 - No lorem, no "Headline goes here," no "Click here," no "Learn more,"
   no "Coming soon."
 - Cut timid qualifiers ("we checked," "measured") and never leak internal state
@@ -174,6 +185,11 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
   edges on light grounds), pair matched day/night scenes for theme switches,
   and inspect every generated asset at full size before optimizing to slot-sized
   WebP/AVIF.
+- Choose the visual from what the content says (chapter 08 table): order becomes
+  a flow, structure a diagram, comparison ranked bars or a matrix, change a line
+  or a before-and-after. The graphic replaces the prose. Exact values, rules, and
+  errors stay as tables or words.
+- Mark isolated readings, and join measured points with straight segments.
 - Use rich, honest real-code data visuals: waffle/unit grids, open score dials
   (verified across every numeric state), radars, hairline telemetry ledgers,
   stage tracks, and ranked bars with printed values. Keep unmeasured/pending
@@ -229,6 +245,8 @@ If only three: 01 (process), 03 (hi-fi), 18 (pitfalls).
 - Error messages specific and actionable, programmatically linked
   (`aria-describedby`).
 - Submit states: idle, loading, success, error, disabled.
+- One skeleton that matches the final layout; no empty state until the result is
+  known to be empty.
 
 ### Design systems (chapter 13)
 - Read the system before extending it. Voice lives in the details (preferred

@@ -45,28 +45,33 @@ Buttons should usually be **verbs**. The exception is destination-like buttons (
 
 - **Label above the input**, not inside as placeholder. Placeholders disappear when typing, which is a tax on memory.
 - **Required fields** explicitly marked, with the convention stated somewhere on the form ("* indicates required").
-- **Helper text** below the input, in muted color. Explains *what* and *why*, not *how to type it*.
+- **Helper text** only when the label cannot do the job: a format or limit the user must meet, or the reason for asking something sensitive. Most fields need a label and nothing else. Keep needed help visible below the input, never only in a tooltip or placeholder.
 - **Error messages** below the input, in danger color. Specific about what's wrong and how to fix it.
 
 Examples:
 
 ```
-Email address *
+Full name *
 [                              ]
-We'll only use this to send your receipt.
 ```
+
+The label is enough, so nothing sits under it.
 
 ```
 Password *
 [                              ]
-At least 8 characters with one number.
+At least 8 characters.
 ```
 
+The user would fail without the rule, so it stays visible.
+
 ```
-Phone number
+Phone number (optional)
 [                              ]
-Optional. We'll text you if there's a delivery issue.
+Only for delivery problems.
 ```
+
+The request is sensitive, so the reason earns one short line.
 
 ### Empty states
 
@@ -85,8 +90,10 @@ Better:
 
 Best:
 > Start your first project
-> Projects are how you organize files, tasks, and team members for a specific piece of work.
+> Keep one job's files, tasks, and people together.
 > [Create project]
+
+Offer the action only when this user can add the missing data. If someone else has to, say who. If the section does not apply to this user at all, hide it.
 
 ### Confirmations and warnings
 
@@ -147,7 +154,11 @@ Now every copy decision has a test: does this read as clear, warm, and confident
 
 ## Length
 
-Most UI copy is too long. Edit ruthlessly:
+Most UI copy is too long. **Delete before you shorten.** Remove every sentence, sublabel, and caption the user can act without, and show each fact once per page. If a graphic already says it, the sentence goes ([choose the visual from what the content says](./08-imagery-and-icons.md#choose-the-visual-from-what-the-content-says)). Put useful but secondary detail behind a labelled disclosure that opens by click, tap, and keyboard, not in a hover-only tooltip.
+
+Never delete required facts, instructions, warnings, consequences, error recovery, legal text, or accessible names to look minimal. Shorter copy still has to say everything the brief needs people to know.
+
+Then edit what is left:
 
 - Cut every "please," "kindly," "we're sorry but"
 - Cut timid qualifiers — "we checked," "measured," "approximately" ("69% of answers" beats "We checked and measured 69% of answers")
@@ -168,6 +179,10 @@ Never leak implementation details or meta commentary into screens people read:
 - No self-describing design labels ("illustrated card," "co-branded badge") or restated prompt constraints
 - No unresolved uncertainty markers ("TO CONFIRM")
 - Define technical jargon or acronyms inline at the point of use so non-technical readers never hit an unexplained wall
+
+### One term per concept
+
+Pick one word for each concept and use it in navigation, headings, buttons, emails, and errors. If the sidebar says "Workspace", no other screen calls it a "Space" or a "Team". Use the word customers use, not the name in the codebase.
 
 ---
 
@@ -299,6 +314,8 @@ Before delivery, scan every text element:
 - Specific to the context (not generic)
 - In the right voice and tone
 - The right length (not too long, not throat-clearing)
+- Needed at all (delete it and see whether the user can still act)
+- The same term for the same concept on every surface
 - Tested with edge-case content (short, long, empty)
 - Free of click-here, learn-more, coming-soon
 - Sentence case unless there's a reason for title case

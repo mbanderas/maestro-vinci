@@ -142,6 +142,7 @@ Mathematical center is not always visually center:
 - **Bullets and numbers** in lists often need slight optical adjustment
 - **Round elements** next to square elements may need different padding
 - **Typefaces with high x-height** may need extra top padding to look balanced
+- **Letters and numbers in badges, avatars, and step markers** must be centered by the drawn glyph. Flex, grid, and `line-height` center the line box, and in many typefaces the capitals sit high inside it. Trim the box, then center it: `display: inline-block; align-content: center; text-align: center; text-box: trim-both cap alphabetic`. Where `text-box` is not supported, correct with padding measured in the font you ship
 
 Trust your eye. Pull up a screenshot, squint, see if anything pops out of alignment.
 
@@ -197,6 +198,10 @@ Things close together look related; things far apart look separate. Use this:
 - The largest spacings between top-level sections of a page
 
 A common mistake is uniform spacing — every element 16px from its neighbor. That makes everything feel equally related, which is the same as nothing being related.
+
+### Controls sit beside what they change
+
+Put a filter, sort, date range, or edit control on the panel it affects. A control in the page header should affect the whole page. When a control sits far from its result, the user has to guess its scope.
 
 ---
 
@@ -294,6 +299,13 @@ For tables, lists, dashboards — anything with lots of data:
 - **Tabular numerals.** Always.
 - **Reasonable density.** 32-40px row height is dense; 48-56px is comfortable; 64px+ is luxurious.
 - **Sticky headers** so column meaning is always visible while scrolling.
+- **Use the available width first.** Let working tables, lists, and panels fill the shared page container before you wrap or truncate them. Reading text still keeps its 45-75 character measure.
+- **Make the whole row open the item**, with a cue that is visible before hover, such as a chevron or a link-styled name. Put one real link on the item name and stretch its hit area, so keyboard, middle-click, and screen readers all work. Checkboxes, menus, and buttons inside the row keep their own targets.
+- **Summary first, then the list.** Cap a long list at a useful handful and say what remains ("Show 18 more"). Use search, filters, or pagination when people come to find one item.
+
+### Hover, selected, and loading states keep their geometry
+
+A state change must not move its neighbors. Never change font weight on hover or selection, because the label reflows and pushes everything beside it. Use color plus an underline, fill, or marker. If the brand requires a bolder selected label, reserve the bold width in advance.
 
 ---
 
@@ -321,6 +333,8 @@ At the page level:
 
 Don't let content touch the viewport edge on any device. Air on all sides.
 
+For product UI, check the first screen at a real laptop size, not only a tall capture. Browser and system bars take height, so test a short viewport such as 1440 x 780. The main content, the primary action, and whatever applies to this user in particular (their date, their balance, their status) should be visible without scrolling.
+
 ---
 
 ## Layout debugging
@@ -336,6 +350,8 @@ When a layout feels off:
 - Does it hold at the smallest target viewport?
 - Does it hold at 200% zoom?
 - Is there one section that should be the "moment" — and does it feel that way?
+- Does anything move when you hover, select, or load?
+- Can you tell which rows open before you hover them?
 
 ---
 

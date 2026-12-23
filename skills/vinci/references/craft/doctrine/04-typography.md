@@ -74,11 +74,13 @@ Pick a ratio and apply it consistently:
 
 Adjust to taste — but commit to *some* scale and use only sizes from it.
 
+**Caption is the exception, not the workhorse.** Anything people have to read, including helper text, table cells, card details, and legends, is 14px or more. Keep 12–13px for axis ticks, timestamps, and brief metadata. If content does not fit at 14px, cut or restructure it before you shrink it.
+
 ### Scaling for surface
 
 - **Phone UI** — base 14–16px, never below 12px
 - **Web (content)** — base 18–20px (yes, larger than you think)
-- **Web (product)** — base 14–16px
+- **Web (product)** — base 16px; 14–15px for dense tools that trained people use all day
 - **Slide decks (1920×1080)** — base 24–32px, never below 24px
 - **Print** — base 10–12pt (different unit!), never below 9pt for body
 - **Signage / hero** — whatever's huge; the rest of the scale follows
@@ -167,7 +169,7 @@ Some have stylistic sets (`ss01`, `ss02`) that change the look of specific chara
 
 ```css
 .headline { text-wrap: balance; }
-.body { text-wrap: pretty; }
+.body, li, dd, label, figcaption, td { text-wrap: pretty; }
 ```
 
 - `balance` distributes lines evenly — great for headlines

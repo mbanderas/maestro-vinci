@@ -260,7 +260,7 @@ In a SPA, a quick cross-fade (200ms) is enough. Heavy page transitions (slides, 
 
 ### Loading
 
-- **Skeleton screens** for content loads — show the layout shape
+- **Skeleton screens** for content loads — one skeleton that matches the final layout ([loading patterns](./11-state-and-data.md#loading-and-async-state))
 - **Spinners** for indeterminate, brief loads (< 2s)
 - **Progress bars** for determinate loads with known duration
 - **Optimistic UI** when the action is fast and reversible — show the result immediately, reconcile later

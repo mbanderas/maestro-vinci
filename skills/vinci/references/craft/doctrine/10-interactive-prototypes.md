@@ -172,6 +172,8 @@ Every prototype should demonstrate at least the happy path **and**:
 
 You don't have to design *all* of these for *every* element. Pick the ones most relevant to the prototype's purpose.
 
+**Keep review controls out of the page.** A "Preview states" strip, a failure toggle, or a reset link that the real product would not have is a defect in the delivered design. Reach those states through real use, a URL hash, or a separate review file, and list them in the handoff. A tweaks panel belongs only in work that was asked to compare variants.
+
 ---
 
 ## Transitions and motion
@@ -221,7 +223,7 @@ When the prototype is meant to walk through a specific flow:
 - **Make the entry point obvious.** A welcome screen, a clear CTA, an instructed starting point.
 - **Make the happy path frictionless.** Don't make the reviewer fight the prototype to see the design.
 - **Show the off-ramps.** What happens if the user backs out, cancels, errors? Even if not implemented, surface these as next states.
-- **Reset easily.** A "reset prototype" button somewhere lets the reviewer start over without refreshing.
+- **Reset easily.** Let the reviewer start over through a URL hash or a control outside the designed screen.
 
 ---
 

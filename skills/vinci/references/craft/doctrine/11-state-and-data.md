@@ -141,10 +141,12 @@ function useFakeLoad(initial, delay = 800) {
 This gives you a chance to design and demonstrate the loading state. Most prototypes that skip the loading state look broken when you try them on a slow connection.
 
 Common loading patterns:
-- **Skeleton screens** — show the layout shape in muted color
+- **Skeleton screens** — show the final layout's shape in muted color, at its final size
 - **Spinners** — for short, indeterminate loads
 - **Progress bars** — for known-duration operations (uploads, exports)
 - **Optimistic updates** — show the result immediately, reconcile later
+
+Use one skeleton per view and hold it until the content is ready. Do not chain a page skeleton into a panel skeleton into a spinner. Never show the empty state until the request has returned with zero items, because a flash of "Nothing here yet" tells the user their data is gone.
 
 ---
 

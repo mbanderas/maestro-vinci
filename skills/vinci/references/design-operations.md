@@ -108,6 +108,26 @@ Keep frontend implementation minimal and fast without visual degradation. Write 
 
 Test zero, one, and many items; longest plausible label; unbroken token; missing image; loading; error; empty; disabled; success; localization expansion; keyboard-only use; reduced motion; narrow phone; 200% zoom. Do not retrofit states after finishing the happy path.
 
+### Deletion pass
+
+Before cutting, list what the brief or source needs the user to know: facts, figures, instructions, limits, consequences, what they control themselves, and the meaning of any word they may not know. Then remove one thing at a time in this order and keep the removal when the user can still understand and act:
+
+1. sentences, sublabels, and captions, starting with any that repeat a heading or a graphic;
+2. badges on default states, and counts, timestamps, or tiles nobody can act on;
+3. borders and containers, starting with nested ones;
+4. decorative icons and effects with no brand, state, or data role;
+5. whole sections that do not apply to this user or task.
+
+Convert before you cut when prose carries real content: use [the visual form that matches what it says](craft/doctrine/08-imagery-and-icons.md#choose-the-visual-from-what-the-content-says).
+
+Then find every listed item on the rendered page. A graphic keeps a fact only when its labels state it. "Radiator with thermostat" does not tell people that they set it themselves. Put back anything missing, in the shortest form that says it.
+
+Cutting text is not a reason to set the rest smaller or fainter. Give the space to the type that stays.
+
+Do not remove required instructions, consequences, error recovery, legal text, or accessible names. Apply the pass hardest to product UI. On brand, marketing, and editorial surfaces, art direction and long-form reading are content, so test them against the brief instead of deleting them for minimalism.
+
+When UI goes, delete the handlers, styles, queries, strings, flags, and tests that only it used, within the requested scope. Apply a repeated correction to every sibling surface in scope, and name any you left.
+
 ### Content-shaped composition gate
 
 Reject content-insensitive geometry: a conspicuous container or stage whose shape comes from a default visual motif rather than the task, content, brand, interaction, or state.
@@ -135,7 +155,7 @@ Record `container_shape_review[]` with location, role, width behavior, surface/g
 
 ### Single-word terminal runt gate
 
-Inspect rendered lines, not source line breaks. A multi-line authored text block fails when its final visual line contains exactly one lexical word and that word is short. This applies to headings, paragraphs, captions, cards, calls to action, and supporting copy. Punctuation attached to the word does not make a second word. A standalone one-line label, badge, or control is outside this rule.
+Inspect rendered lines, not source line breaks. A multi-line authored text block fails when its final visual line contains exactly one lexical word and that word is short. This applies to headings, paragraphs, list items, labels, captions, cards, calls to action, and supporting copy. Punctuation attached to the word does not make a second word. A standalone one-line label, badge, or control is outside this rule.
 
 Normalize the final token by removing surrounding punctuation and count letters and numbers. The word qualifies as long only when both conditions hold:
 
@@ -154,7 +174,7 @@ A long final word is only eligible for an exception. It passes only when all of 
 
 Agent preference, a self-authored rationale, or an unscored side-by-side is not measurable evidence. If evidence is absent, ambiguous, or unavailable, reject the exception.
 
-Repair in this order: rewrite without changing meaning; adjust text measure; tune type size or tracking inside the system; use `text-wrap: balance` for display copy or `text-wrap: pretty` for prose; bind the final two or three words only when localization and responsive tests remain clean. Do not add a manual `<br>` to manufacture or conceal the composition. Re-render after every repair.
+Repair in this order: rewrite without changing meaning; adjust text measure; tune type size or tracking inside the system; use `text-wrap: balance` for display copy or `text-wrap: pretty` for prose, list items, labels, captions, and table cells; bind the final two or three words only when localization and responsive tests remain clean. Do not add a manual `<br>` to manufacture or conceal the composition. Re-render after every repair.
 
 ## 6. Render and repair
 

@@ -24,7 +24,8 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] Type comes from a defined scale
 - [ ] Line-height appropriate for size (tight for big, loose for small)
 - [ ] Body copy has reasonable measure (45-75 characters per line)
-- [ ] `text-wrap: pretty` on body paragraphs
+- [ ] `text-wrap: pretty` on paragraphs, list items, labels, captions, and table cells
+- [ ] Reading text is 14px or more; 12–13px only for axis ticks and brief metadata
 - [ ] `text-wrap: balance` on headlines
 - [ ] Tabular numerals on any numeric column
 - [ ] Smart quotes, em dashes, ellipses (not typewriter substitutes)
@@ -38,7 +39,7 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 
 - [ ] Body text contrast at least 4.5:1
 - [ ] Large text contrast at least 3:1
-- [ ] UI components contrast at least 3:1
+- [ ] Field edges, icons, and every data mark at least 3:1, in each theme
 - [ ] Color never the sole indicator of meaning
 - [ ] No pure black on pure white (use off-black on off-white)
 - [ ] Dark mode (if applicable) lifts background, drops text, sets `color-scheme: dark`, and styles native `<select>` surfaces explicitly
@@ -56,6 +57,8 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] One focal element per major section, unless equally important tasks share the lead
 - [ ] Vertical rhythm consistent across the design
 - [ ] Flex children that truncate have `min-width: 0`; fixed avatars/icons have `flex-shrink: 0`
+- [ ] Each control sits beside what it changes
+- [ ] Product UI shows its main content, primary action, and what applies to this user on a short laptop viewport (such as 1440 x 780)
 
 ---
 
@@ -72,6 +75,10 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] No "click here," "learn more," "coming soon"
 - [ ] Sentence case for most UI
 - [ ] All required content (logos, footers, mandated copy) present
+- [ ] Deletion pass done: no sentence, sublabel, badge, count, or border the user can act without
+- [ ] Every fact, limit, and instruction in the brief is still stated on the page
+- [ ] No review controls ("Preview states", failure toggles) in the delivered page
+- [ ] One term per concept across navigation, headings, buttons, and errors
 - [ ] Visual-first density: screens lead with graphics/charts/art from their own data where appropriate; no timid qualifiers, internal state/model leakage, or duplicated claims
 
 ---
@@ -81,7 +88,8 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] Detected art/image generators used for scenes/heroes/characters where helpful (never raster-generated charts or UI text)
 - [ ] Art frames without obstructing data; faces/focal points unobstructed across 1024px to 2400px; clean alpha cutouts; matched day/night pairs cross-fade on theme switch
 - [ ] All charts/infographics built in real code with printed values, semantic series colors, and measurement honesty (`Pending`/hatched never drawn as `0`; no stale "Example" chips on live data)
-
+- [ ] Each graphic form matches what the content says, replaces prose instead of repeating it, and has a text equivalent
+- [ ] Isolated readings are marked; measured points join with straight segments
 - [ ] All icons from the same set
 - [ ] Icons sized consistently for context
 - [ ] Photography on-brand and consistently treated
@@ -96,9 +104,11 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 ## States and edges
 
 - [ ] Empty state designed (where relevant)
-- [ ] Loading state designed (where relevant)
+- [ ] Loading state designed (where relevant): one skeleton matching the final layout, no empty-state flash
 - [ ] Error state designed (where relevant)
 - [ ] Hover, focus, active, disabled states for all interactive elements
+- [ ] Hover, selected, and loading states move nothing (no font-weight change on selection)
+- [ ] Clickable rows open from the whole row and look clickable at rest; long lists are capped
 - [ ] Long-content edge case handled (200-char title, 50-item list)
 - [ ] Short-content edge case handled (1-char name, 1-item list)
 - [ ] Permissions / access states considered
@@ -138,6 +148,7 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 
 - [ ] Labels above inputs (not placeholder-only)
 - [ ] Required fields marked
+- [ ] Helper text only where the label cannot do the job
 - [ ] Touch targets at least 44px on mobile
 - [ ] Font-size at least 16px on mobile (prevents iOS zoom)
 - [ ] Autocomplete, `inputmode`, `enterkeyhint`, and `spellcheck="false"` (on codes/emails/usernames) set; paste is never blocked
@@ -204,6 +215,7 @@ This is a unified checklist drawn from every chapter — use it as a final scan,
 - [ ] No broken images
 - [ ] No broken links
 - [ ] All custom fonts loaded (no fallback to Times/system font) and viewport + full-page captures verified across states and themes
+- [ ] Removed UI left no dead handlers, styles, queries, strings, or flags
 - [ ] Page loads in reasonable time
 - [ ] Works in the target browser(s)
 - [ ] Works at the target devices and sizes

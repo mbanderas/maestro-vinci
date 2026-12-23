@@ -29,7 +29,7 @@ Do not turn a design request into production integration, deployment, backend wo
 4. Infer the target medium and stack from the request and repository. Retain the incumbent framework and component system.
 5. Automatically detect available visual and art-generation capabilities before setting direction: inspect active runtime tools, MCP servers (such as Higgsfield, Replicate, fal, or native image/video tools), image-generation subagents, user-authorized browser sessions for signed-in web art studios (without touching credentials or purchasing credits), and existing project art libraries. When art generation is available, plan a visual-first build combining bespoke art with real-code charts, infographics, diagrams, and purposeful motion rather than defaulting to pure-code shells.
 6. Read `references/persona.md`. For authoring or critique, also read `references/design-doctrine.md`.
-7. Load only task-relevant craft chapters. Use `references/craft/doctrine/README.md` as the index. Always include chapters 01, 03, and 18 for a new artifact or redesign.
+7. Load only task-relevant craft chapters. Use `references/craft/doctrine/README.md` as the index. Always include chapters 01, 03, 08, and 18 for a new artifact or redesign.
 8. For an extension, new artifact, redesign, or critique, read `references/design-operations.md`. For rendered interfaces, read `references/interface-evaluation.md` before the final pass.
 9. For a high-craft public website or a flagship web experience, read [Flagship websites](references/flagship-websites.md) before choosing direction or scoring a critique. For layered illustrated scenery, art tied to page geometry, or an illustrated theme transition, read [Living illustrated scenery](references/craft/doctrine/20-living-illustrated-scenery.md). Load that chapter for the technique even on a targeted edit.
 
@@ -69,7 +69,7 @@ Block the artifact as ranked content before styling. Define or adopt named scale
 
 ## Build coarse to fine
 
-1. Use semantic structure and concise, source-backed content (show, do not tell; cut copy where a graphic, chart, infographic, or diagram says it faster).
+1. List every fact, instruction, limit, and consequence the brief or source requires. Each one must still be readable on the finished page. Then use semantic structure and concise, source-backed content (show, do not tell). For each block of prose, name what it says and use the matching form from the chapter 08 table: chart, diagram, infographic, annotated picture, table, or, when nothing shows it better, one short sentence.
 2. Establish layout, grouping, alignment, and density.
 3. Set typography and wrapping.
 4. Apply role-based color and surfaces.
@@ -86,7 +86,7 @@ Before declaring authored visual output complete:
 
 1. Check contrast, semantics, focus order, keyboard path, touch targets, reduced motion, responsive behavior, and 200 percent zoom as appropriate to the medium.
 2. Run anti-template review with two independent judgments when the runtime permits it. A split verdict is unresolved. If independent judgment is unavailable, record `not-run`.
-3. Apply the content-shaped composition and single-word terminal-runt gates in `references/design-operations.md`.
+3. Run the deletion pass and check the result against the fact list, then apply the content-shaped composition and single-word terminal-runt gates, all in `references/design-operations.md`.
 4. For rendered output, follow `references/visual-validation.md`: render, capture, inspect actual pixels, repair, then re-render. Source inspection is not visual validation. When Node 22+ and a local Chromium/Chrome/Edge browser are available, run the bundled zero-dependency, layout-agnostic checks (`scripts/copy-lint.mjs` and `scripts/page-check.mjs`) before subjective review.
 5. For a rendered interactive interface, score `references/interface-evaluation.md`. Require zero automatic rejections. A score cannot override a hard gate. When evaluating doctrine or catalog changes across multiple briefs, run `references/benchmarks.md`.
 6. For generated or edited raster output, inspect the actual image and record tool, prompt summary, inputs, output path, findings, and concept-versus-production status.

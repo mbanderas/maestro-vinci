@@ -134,12 +134,12 @@ $vinci Give this website a stronger creative direction. Make it feel unmistakabl
 The public skill contains:
 
 - a portable Vinci runtime adapter and persona with automatic art/image-generation capability detection;
-- condensed design doctrine and operating method covering visual-first authoring, adaptive chromatic composition, 2nd-generation anti-tell discipline, reference-DNA originality audits, blind-critic QA loops, and adversarial runtime checks;
+- condensed design doctrine and operating method covering visual-first authoring, adaptive chromatic composition, interface restraint and deletion passes, 2nd-generation anti-tell discipline, reference-DNA originality audits, blind-critic QA loops, and adversarial runtime checks;
 - the 21-chapter craft manual (including living illustrated scenery with 2.5D relighting and opt-in real-time 3D/WebGL engineering) and two delivery checklists;
 - a flagship website workflow for high-fidelity art direction, signature interactions, and rendered quality checks;
 - a five-brief comparative design benchmark suite (`references/benchmarks.md`);
 - visual quality and finish checks plus a safe visual-validation loop;
-- optional zero-dependency local QA scripts (`scripts/copy-lint.mjs` and `scripts/page-check.mjs`, Node 22+ for headless Chromium CDP checks including offscreen animation verification);
+- optional zero-dependency local QA scripts (`scripts/copy-lint.mjs`, `scripts/page-check.mjs`, and `scripts/page-legibility.mjs`, Node 22+ for headless Chromium CDP checks covering contrast, legibility, offscreen animations, and template tells);
 - a metadata-only catalog of 37 positive public design references (plus 4 context-only entries), transferable patterns, motion choreography signatures (`references/catalog/motion-patterns.md`), source URLs, risks, and do-not-copy rules.
 
 The package excludes raw external images, training sources, audits, holdouts, private memory, meta-prompts, browser profiles, databases, logs, and private Git objects or history. The [export manifest](EXPORT_MANIFEST.json) records public release provenance, input hashes, transformations, and the exclusion boundary without disclosing a private source repository or commit identifier.
