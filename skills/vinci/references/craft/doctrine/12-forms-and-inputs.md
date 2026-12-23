@@ -11,7 +11,7 @@ A single text input has more parts than people expect:
 ```
 Label (above)                          (optional indicator)
 [      Input value or placeholder     ]
-Helper text or character count
+Helper text or character count (only when needed)
 Error message (when invalid)
 ```
 
@@ -19,9 +19,9 @@ Each part has a job:
 
 - **Label** — what this field is. Above the input, not floating inside.
 - **Required indicator** — explicit (asterisk, "(required)") with the convention explained somewhere on the form.
-- **Input** — the actual control. Large enough to tap. High enough contrast border to see.
+- **Input** — the actual control. Large enough to tap. Its border, fill, or underline needs at least 3:1 against what surrounds it, in every theme.
 - **Placeholder** — example of expected format. Not a replacement for label.
-- **Helper text** — explains *why* you're asking, or how the data is used.
+- **Helper text** — a format or limit the user must meet, or why you are asking for something sensitive. Most fields need none.
 - **Error message** — specific, actionable, never blaming.
 
 ---
@@ -255,7 +255,7 @@ Inline editing is great when the user knows what they want to change. It's not a
 - **Two columns** only when fields naturally pair (city + state, first name + last name).
 - **Label alignment** — top-left is most scannable.
 - **Group related fields** with visual proximity, not heavy borders.
-- **Section headings** for long forms, with helpful subtitles.
+- **Section headings** for long forms. Add a subtitle only when the heading cannot stand alone.
 
 Spacing:
 - 8-12px between label and input
@@ -299,6 +299,7 @@ Forms are the highest-stakes accessibility surface. Get these right:
 
 - [ ] Labels above all inputs
 - [ ] Required fields marked
+- [ ] Helper text only where the label cannot do the job
 - [ ] Inputs at least 44px tall on mobile
 - [ ] Font-size at least 16px on mobile (prevents iOS zoom)
 - [ ] `autocomplete`, `inputmode`, `enterkeyhint`, and `spellcheck="false"` (on codes/emails/usernames) set; paste is never blocked

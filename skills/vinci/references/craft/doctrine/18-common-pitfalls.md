@@ -33,11 +33,28 @@ If a critique of your design lands and you can't pinpoint why, scan this chapter
 - Dense multi-hundred-word dashboard screens or thousands-of-words score pages with no charts, infographics, diagrams, or framing art
 - **Fix:** lead every screen with a graphic built from its own data (waffle, dial, radar, hairline telemetry ledger, diagram, or framing scene) and trim prose until the page breathes.
 
+### Interface noise
+
+- A badge on every row, including the default state
+- Counts, timestamps, share bars, and KPI tiles nobody can act on
+- Borders inside borders, and a tinted icon tile above every heading
+- Sections shown to people they do not apply to
+- **Fix:** badge only the exception the user must notice. Keep a figure when it changes a decision. Separate with space first, and hide what does not apply. Then run the deletion pass in `design-operations.md`.
+
+### Minimal by subtraction
+
+- A required fact, limit, or definition lost in the trim
+- Fewer words set in smaller, paler type
+- Field borders, chart squares, and secondary text too faint to see
+- A "Preview states" strip left in the delivered page
+- **Fix:** check the page against the brief's fact list, keep reading text at 14px or more, hold field edges and data marks at 3:1, and move review controls out of the page.
+
 ### Raster-generated charts or misleading unmeasured data
 
 - Letting an image model draw charts, tables, or UI text
 - Rendering unmeasured/pending periods as a solid `0`, or leaving stale "Example" badges on real live data
-- **Fix:** build every chart and UI layer in real code; render unmeasured periods as gaps, open marks, or hatches; show labelled examples only on inactive features.
+- Losing a lone reading between two gaps because the line has no marker, or smoothing a line through values nobody measured
+- **Fix:** build every chart and UI layer in real code; render unmeasured periods as gaps, open marks, or hatches; mark isolated readings and join readings with straight segments; show labelled examples only on inactive features.
 
 ### Emoji as iconography
 
@@ -144,7 +161,7 @@ Models told to avoid 1st-generation SaaS clichés now cluster around a second pr
 - "NEW" badges that shout
 - "FREE TRIAL" CTAs
 - Reads as shouting; loses impact through overuse
-- **Fix:** small all-caps with letter-spacing for labels; sentence case for everything else.
+- **Fix:** sentence case, with size, weight, or position for emphasis. Keep all caps for a rare label that earns it.
 
 ### Internal leakage, timid qualifiers, and duplicate claims
 
@@ -302,6 +319,14 @@ These read like "good writing" at a glance, which is why they slip past review:
 - `transition: all` or elements scaling up from `scale(0)`
 - **Fix:** keep UI transitions under 300ms with `ease-out`, prefer interruptible CSS transitions (`@starting-style`) or springs, start scales from `0.9-0.95`, and never animate 100+/day keyboard actions.
 
+### States that move the page
+
+- Selected tabs that turn bold and push their neighbors
+- A page skeleton, then a panel skeleton, then a spinner
+- "Nothing here yet" flashing before the data arrives
+- Rows that open on click but show no sign of it until hover
+- **Fix:** reserve geometry for every state, use one skeleton that matches the final layout, show the empty state only after a confirmed empty result, and give clickable rows a cue that is visible at rest.
+
 ### Modal stacks
 
 - Modal opens modal opens modal
@@ -348,6 +373,11 @@ These read like "good writing" at a glance, which is why they slip past review:
 - Endless polishing of a directionally-wrong design
 - Refusing to step back and reconsider
 - **Fix:** if three iterations haven't landed, step back. The direction may need to change, not the details.
+
+### Removing the UI but not its code
+
+- The panel is gone, but its handlers, styles, queries, copy strings, and flags remain
+- **Fix:** delete what only the removed UI used, within the requested scope. Name anything shared that you left in place.
 
 ### "I'll make it accessible later"
 

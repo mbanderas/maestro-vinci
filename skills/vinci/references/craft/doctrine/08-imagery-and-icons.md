@@ -19,6 +19,43 @@ Do not default to pure-code boxes, empty gradients, or hand-drawn SVG blobs when
 
 ---
 
+## Choose the visual from what the content says
+
+Before writing a paragraph, name what it says and look for the form that shows it. The graphic replaces the words. It does not sit beside a paragraph that repeats them.
+
+| The content says | Lead with |
+|---|---|
+| How much of a whole | Waffle or one stacked bar with printed values |
+| How it changed over time | Line or bar chart; a sparkline inside a row |
+| Which is bigger or first | Ranked bars on equal tracks |
+| How close to a target | Dial or goal bar; a plain figure when there is no target |
+| What happens in what order | Numbered flow or stage track |
+| How parts connect | Node-and-link or layer diagram |
+| What belongs to what | Tree or nested map |
+| Where something is | Map, plan, or annotated picture |
+| What changed | Before and after in identical framing |
+| Which option fits | Comparison matrix |
+| How the product works | Annotated product view or a small working demo |
+| Exact values to look up | Table, not a chart |
+| A rule, consequence, permission, or error | Words, with an icon only as support |
+
+Run two tests on every graphic:
+
+1. **Cover the prose.** The graphic should still make its point.
+2. **Remove the graphic.** The page should lose information or task clarity. If it loses nothing, the graphic is decoration. Cut it, or make it earn its place as art direction.
+
+### Diagrams and infographics
+
+- **One question per diagram.** Split it when readers have to trace crossing lines or hunt for the start.
+- **Nouns on nodes, verbs on links.** Label a link whenever the relationship is not obvious.
+- **One reading direction**, and one meaning for each shape, line style, and color.
+- **Real code and real text.** Build in SVG or HTML with the project's type, tokens, icon set, and stroke weight.
+- **Recompose on phones.** Turn a wide flow vertical. Do not shrink it until labels are unreadable.
+- **Give it a text equivalent**: a short title or caption that states the conclusion, and accessible text for the relationships.
+- **An infographic has one conclusion.** Rank its figures, let one lead, and cut the ones that do not support it.
+
+---
+
 ## Data visuals, charts, and infographics (in real code)
 
 Every data-bearing screen should lead with a graphic built from its own numbers so prose supports the visual rather than replacing it. Build these as real, accessible SVG/DOM/Canvas components, never as generated raster images:
@@ -26,11 +63,14 @@ Every data-bearing screen should lead with a graphic built from its own numbers 
 - **Waffle / unit-mark grids:** One mark per unit for part-of-whole counts (for example, `50 of 72`), readable at a glance.
 - **Open radial / 270-degree score dials:** Large focal figure with quiet unit label; render and verify every numeric state (floor/minimum label, mid-score, `100`, capped) so internal labels never collide with the numeral.
 - **Multi-axis radars and goal bars:** Balanced capability profiles paired with clear labels.
-- **Hairline telemetry ledgers:** Compact `1px`-divided cells with mono labels and prominent figures (a sharper, cleaner replacement for colored-stripe KPI boxes).
+- **Hairline telemetry ledgers:** Compact `1px`-divided cells with short sentence-case labels in the interface typeface and prominent tabular figures (a sharper, cleaner replacement for colored-stripe KPI boxes). Include only figures the user can act on. Keep monospace for literal machine text such as code, commands, and IDs.
 - **Stage/funnel tracks, compact sparklines, and ranked bars on equal tracks:** Print exact values beside bars so tiny shares (like `1 of 204`) never read as empty or broken.
 - **Binary check/cross semantics:** Show check or cross icons only for definitive pass/fail; keep partial, unclear, or unmeasured items visually neutral.
 - **KPI tile discipline:** Limit a tile to three items (name, figure, change); move source, period, and method behind a quiet info disclosure (`i`), keep serif styling on the figure only (units in plain UI type), and prevent dates and percentages from wrapping onto two lines.
 - **Measurement honesty:** Draw unmeasured or `Pending` values as a gap, open mark, or hatch — never as a solid bar or a `0`. Connect trend lines only across like-for-like periods, and print values and series names in text so color never carries meaning alone.
+- **Isolated points stay visible:** Mark any reading that has no measured neighbor. A line drawn with gaps gives a lone reading no segment, so without a marker it disappears.
+- **Every mark that carries data is visible:** Give each bar, square, slice, and segment at least 3:1 against its background, the palest series included. If a series has to stay pale, outline it at 3:1. Emphasize one series with hue or weight, not by fading the others below that line.
+- **Straight segments between readings:** A smoothed curve implies values nobody measured. Smooth only a modelled or fitted line, and label it as one.
 
 ---
 
@@ -180,6 +220,8 @@ Icons should be **optically aligned** with the type they sit next to, not mathem
 ### Icon use
 
 - **Don't decorate** — every icon should have a job. "Settings ⚙" needs the cog. "Save" doesn't need a floppy.
+- **Match the meaning** — choose the icon for what the feature does. Do not use a sparkle as a general sign for AI, new, or premium
+- **Speed up a list, don't dress it** — an icon in a tinted tile above every heading adds nothing. Use icons where they let someone find or recognize an item faster
 - **Pair with labels** in primary nav — icon alone fails too many users
 - **Tooltip** any icon-only button
 - **Maintain semantic color** — danger icons in danger color, etc.
@@ -226,6 +268,8 @@ When using a logo (your own or a client's):
 - **Don't distort.** No stretching, skewing, drop-shadowing, recoloring, or "improving."
 - **Mind minimum size.** Below the documented minimum, use the mark alone or a simplified variant.
 
+In integration, payment, and dependency lists, people recognize a mark faster than a word. Show the official logo with the name beside it or as its accessible name, and only for real relationships.
+
 If the user gives you a low-resolution logo, ask for a vector version. PNG logos at 200px upscaled into a hero are an immediate quality kill.
 
 ---
@@ -267,6 +311,8 @@ Reviewers understand placeholders. They don't always understand that the bad ill
 
 ## A debugging checklist for imagery
 
+- Is any paragraph describing something a chart, diagram, or annotated picture would show?
+- Does every graphic pass the cover-the-prose and remove-the-graphic tests?
 - Are all icons from the same set?
 - Are icons sized consistently across similar contexts?
 - Is photography on-brand and consistently treated?

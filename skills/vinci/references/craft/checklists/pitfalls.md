@@ -15,6 +15,10 @@ Full chapter: `doctrine/18-common-pitfalls.md`.
 | Card with 4px left-border accent stripe, colored-stripe KPI boxes, or tinted blue panels | Near-neutral surfaces; put hue on 1px hairlines, outlines, icons, data marks, and the primary button |
 | Glossy 3D AI orbs/neon ribbons or dark-baked cutouts on light pages | Grounded art style matching the brief; clean alpha cutouts; day/night pairs |
 | Walls of text with no charts, infographics, diagrams, or framing art | Lead each screen with a graphic built from its own data; trim prose until it breathes |
+| Trimmed until a required fact, a readable size, or a visible border is gone | Check against the brief's fact list; reading text 14px or more; field edges and data marks 3:1 |
+| "Preview states" strip in the delivered page | Reach states through real use or a URL hash |
+| A badge on every row, KPI tiles nobody can act on, borders inside borders | Badge only exceptions; keep figures that change a decision; separate with space |
+| Sparkle icon for anything AI, or an icon tile above every heading | Pick the icon for what the feature does; cut icons that help nobody find anything |
 | Raster-generated chart or UI text | Build charts, diagrams, and UI in real code; use image models for scenes and art only |
 | Emoji as icons (🚀 💡 ✨) | Real icon set; reserve emoji for casual contexts |
 | Hand-drawn SVG of "team collaboration" | Real illustration or admitted placeholder |
@@ -42,6 +46,8 @@ Full chapter: `doctrine/18-common-pitfalls.md`.
 | Title Case For Buttons | Sentence case for UI; Title Case only for proper headlines |
 | Smug virtue words ("honest," "quiet," "thoughtful") or invented specifics ("Batch No. 047") | State an observable fact from the brief, or write a plainer line |
 | LLM default cast (Maya, Priya, Marcus, Elara, Acme, Northwind) or stale year | Use grounded non-cliché names, `.example` contacts, and the current year |
+| Sublabel under every heading and helper text under every field | Delete it unless the user would fail or hesitate without it |
+| Same concept, three names | One term on every surface |
 | Timid qualifiers ("we checked," "measured"), internal state/model leakage, or duplicate claims | Plain, confident facts stated once; define jargon inline; never leak internal mechanics |
 
 ## Layout tells
@@ -73,6 +79,7 @@ Full chapter: `doctrine/18-common-pitfalls.md`.
 | Axis starts arbitrarily to exaggerate | Zero-baseline for bars; honest scales |
 | Five+ series, no legend | Pick 2-3 series; legend or direct label |
 | `Pending` / unmeasured data drawn as `0`, or stale "Example" badge on live data | Use gaps, open marks, or hatches for unmeasured periods; label examples only on inactive features |
+| Lone reading vanishes between gaps, or a smoothed line through unmeasured values | Mark isolated points; join readings with straight segments |
 | Primary navigation buried under "More", stray tab scrollbars, or inconsistent buttons | Expose clear top-level areas, wrap nav cleanly, and use one consistent clickable-button grammar |
 | Whole-page flash on tab switch, looping fake "working" animations, or auto-opening modals | Cross-fade views (~120ms), animate working signs only during real work, and let users open modals |
 
@@ -82,7 +89,10 @@ Full chapter: `doctrine/18-common-pitfalls.md`.
 |---|---|
 | Only happy-path designed | Add empty / loading / error |
 | Empty state = "No data" | Empty state = "What you can do next" |
-| Loading = spinner only | Skeleton screens; predictive layout |
+| Loading = spinner only | One skeleton that matches the final layout |
+| Chained skeletons or a flash of the empty state | Hold one skeleton until the result is known |
+| Selected label turns bold and shifts its neighbors | Keep the weight; use color plus an underline, fill, or marker |
+| Row opens on click but looks inert | Whole-row target with a cue visible at rest |
 | Error = "Something went wrong" | Specific error with next action |
 | No focus ring | Visible focus ring on every interactive element |
 

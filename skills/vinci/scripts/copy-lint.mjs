@@ -2,7 +2,8 @@
 /**
  * Maestro: Vinci copy-lint.mjs
  * Zero-dependency, layout-agnostic linter for 1st/2nd-generation AI copy tells,
- * chatbot residue, default-cast names, internal state leakage, and stale dates.
+ * chatbot residue, default-cast names, internal state leakage, separator-joined
+ * strings, and stale dates.
  *
  * Usage:
  *   node skills/vinci/scripts/copy-lint.mjs <file-or-dir> [more...] [--waivers .vinci/waivers.json] [--year 2026] [--json]
@@ -76,6 +77,8 @@ function decodeEntities(text) {
     .replace(/&quot;/gi, "\"")
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&mdash;|&#8212;/gi, "\u2014")
+    .replace(/&middot;|&#183;/gi, "\u00b7")
+    .replace(/&bull;|&#8226;/gi, "\u2022")
     .replace(/&rarr;|&#8594;/gi, "\u2192");
 }
 
@@ -109,6 +112,28 @@ function extractVisibleText(raw, ext) {
     return decodeEntities(chunks.join(" ").replace(/\s+/g, " ").trim());
   }
   return decodeEntities(raw.replace(/\s+/g, " ").trim());
+}
+
+const NON_COPY_RE = /<(script|style|svg|code|pre|template|noscript|title)\b[^>]*>[\s\S]*?<\/\1>/gi;
+const BLOCK_TAG_RE = /<\/?(?:address|article|aside|br|dd|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|section|table|tbody|td|th|thead|tr|ul)\b[^>]*>/gi;
+
+/**
+ * Counts words joined on one line by a dot, bullet, or pipe. Pipes count only in
+ * HTML, because they are type unions in component code and table syntax in
+ * Markdown. Separators marked aria-hidden still count: readers see them.
+ */
+function countSeparatorJoins(raw, ext) {
+  if (ext === ".html" || ext === ".htm") {
+    const lines = decodeEntities(raw.replace(/<!--[\s\S]*?-->/g, " ").replace(NON_COPY_RE, " "))
+      .replace(/\s+/g, " ")
+      .replace(BLOCK_TAG_RE, "\n")
+      .replace(/<[^>]+>/g, " ");
+    return (lines.match(/(?<=\S[ \t]+)[·•|](?=[ \t]+\S)/g) || []).length;
+  }
+  const lines = decodeEntities(raw)
+    .replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\/|```[\s\S]*?```|`[^`$\n]+`/g, " ")
+    .replace(/^[ \t]*\/\/.*$/gm, " ");
+  return (lines.match(/(?<=\S[ \t]+)[·•](?=[ \t]+\S)/g) || []).length;
 }
 
 async function collectFiles(inputs) {
@@ -234,6 +259,10 @@ export function lintText(raw, { file = "<stdin>", ext = ".html", year = new Date
   const arrowButtons = [...raw.matchAll(/<(?:a|button)\b[^>]*>[^<]*\u2192\s*<\/(?:a|button)>/gi)];
   if (arrowButtons.length >= 3) {
     record("WARN", "cta-arrow-spam", `${arrowButtons.length} links/buttons with →`, "Arrow appended to 3+ links/buttons (common AI template tell)");
+  }
+  const separatorJoins = countSeparatorJoins(raw, ext);
+  if (separatorJoins > 0) {
+    record("WARN", "separator-join", `${separatorJoins} separator(s)`, "Words joined with a dot, bullet, or pipe; use spacing, columns, or a sentence instead");
   }
 
   return { findings, appliedWaivers };
